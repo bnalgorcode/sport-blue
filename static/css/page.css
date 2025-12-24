@@ -1,0 +1,618 @@
+html {
+    --game-card-bg: url('../images/casino/game-card-bg.png');
+  --color1: #4facfe;
+    --color2: #a46dfa;
+
+    --color3: #8e2de2;
+    --color4: #47046d;
+    --color5: #2a0240;
+}
+::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollable-area::-webkit-scrollbar {
+  display: block; 
+  width: 6px; 
+  height: 6px; 
+}
+
+
+.scrollable-area::-webkit-scrollbar-track {
+  background: #202020;
+  border-radius: 3px;
+}
+
+.scrollable-area::-webkit-scrollbar-thumb {
+  background: #5b445b;
+  border-radius: 3px;
+}
+
+.scrollable-area::-webkit-scrollbar-thumb:hover {
+  background: #805f80;
+}
+
+
+
+
+
+.bg-card-1{
+    background-color: #252835;
+}
+.bg-card-2{
+    background-color: #3a3f53;
+}
+.bg-card-3{
+    background: linear-gradient(45deg, var(--color1) 0%, var(--color2) 50%, var(--color3) 100%);
+    border: 1px solid var(--color1);
+}
+.bg-card-4{
+    background: linear-gradient(45deg, var(--color4) 0%, var(--color3) 50%, var(--color5) 100%);
+}
+.bg-card-5{
+    background-color: #14161c;
+}
+.bg-nav-1{
+    background-color: #252835;
+}
+.border-type-1{
+    border: 1px solid var(--color3);
+    
+}
+
+.border-type-1{
+    border: 1px solid var(--color3);
+    
+}
+input.border-type-1:focus, textarea.border-type-1:focus {
+  border: 1px solid var(--color2);
+  outline: none; 
+}
+
+
+
+.btn-solid{
+    padding: 5px 20px;
+  border: none;
+  background: linear-gradient(45deg, var(--color1) 0%, var(--color2) 30%, var(--color4) 100%);
+  color: #f0e6ff;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background-size: 130% auto;
+  text-align: center;
+}
+.btn-solid:hover {
+  background-position: right center;
+  color: white;
+  box-shadow: 0 4px 12px rgba(74, 0, 224, 0.5);
+}
+
+.btn-hollow {
+  position: relative; 
+  padding: 5px 20px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  background-color: #000000; 
+  border: none; 
+  z-index: 1; 
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.btn-hollow::before {
+  content: '';
+  position: absolute;
+  inset: 0; 
+  padding: 2px; 
+  border-radius: inherit; 
+  background: linear-gradient(135deg, var(--color1) 0%, var(--color2) 50%, var(--color3) 100%);
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: -1; /* 放在按钮下方 */
+  transition: all 0.3s ease;
+}
+
+.btn-hollow:hover::before {
+  background: linear-gradient(0deg,var(--color1) 0%, var(--color2) 50%, var(--color3) 100%); /* 边框渐变增强 */
+}
+
+
+
+.btn-gray{
+    border: 1px solid #50477d;
+    background-color: #1f1f37;
+    cursor: pointer;
+}
+
+.btn-gray:hover{
+    background-color:#50477d;
+}
+
+
+.btn-gray.active{
+    background-color:#50477d;
+}
+
+
+.btn-gray2{
+    border: 1px solid #50477d;
+    background-color: #1f1f37;
+    cursor: pointer;
+    border-radius: 5px;
+    padding: 5px;
+    width: 100px;
+    font-size: 0.75rem;
+}
+
+.btn-gray2:hover{
+    background-color:#50477d;
+}
+
+
+.btn-gray2.active{
+    background-color:#50477d;
+}
+
+
+
+
+
+
+
+
+.game-card {
+    position: relative;
+    overflow: hidden;
+    transition: all 300ms;
+    border: 1px solid var(--color2);
+    background-image: var(--game-card-bg);
+    background-size: cover;
+    background-position: center;
+    background-color: rgba(0, 0, 0, 0.1); 
+    background-blend-mode: overlay; 
+}
+.game-card:hover{
+    background-image: var(--game-card-bg);
+    background-size: cover;
+    background-position: center;
+    background-color: rgba(0, 0, 0, 0.7); 
+    background-blend-mode: overlay; 
+}
+.game-card:after {
+    content: '';
+    background: linear-gradient(to bottom, transparent, black);
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 35%;
+}
+.game-card-logo {
+    position: absolute;
+    width: 50%;
+    left: 50%;
+    bottom: 4%;
+    transform: translate(-50%, 0%);
+    z-index: 1;
+}
+.game-card2{
+    position: relative;
+    overflow: hidden;
+    transition: all 300ms;
+    border-radius: 0 50% 0 0;
+}
+.game-card3{
+    position: relative;
+    overflow: hidden;
+    transition: all 300ms;
+    border: 1px solid var(--color2);
+}
+
+
+
+
+
+
+
+
+.page-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.75rem;
+    margin-top: 40px;
+
+}
+
+.page-table th {
+    padding: 0.5rem;
+    background-color: #6c0096;
+    text-align: center;
+    font-weight: 600;
+    color: #d1d5db;
+    border-bottom: 1px solid #374151;
+}
+
+.page-table td {
+    padding: 0.5rem;
+    text-align: center;
+    border-bottom: 1px solid rgba(55, 65, 81, 0.5);
+}
+
+.page-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.page-table tr:hover td {
+    background-color: rgba(31, 41, 55, 0.3);
+}
+
+.delete-btn {
+    color: #f87171;
+    padding: 0.25rem;
+    cursor: pointer;
+    transition-property: color;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
+
+.delete-btn:hover {
+    color: #ef4444;
+}
+
+
+
+
+
+
+
+.amount-buttons {
+    display: flex;
+    margin-top: 1rem;
+    width: 100%;
+}
+
+
+
+.amount-btn {
+    padding: 0.5rem 1.25rem;
+    background-color: #1f2937;
+    border: 1px solid #26395f;
+    color: white;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.amount-btn:hover {
+    background-color: #374151;
+}
+
+.amount-btn:first-child {
+    border-radius: 0.5rem 0 0 0.5rem;
+}
+
+.amount-btn:last-child {
+    background-color: #991b1b;
+    border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.amount-btn:last-child:hover {
+    background-color: #374151;
+}
+
+.amount-btn:not(:first-child) {
+    border-left: none;
+}
+
+@media (max-width: 768px) {
+    .amount-btn {
+        padding: 0.375rem 0.75rem;
+        font-size: 0.875rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .amount-btn {
+        padding: 0.25rem 0.45rem;
+        font-size: 0.65rem;
+        font-weight: lighter;
+    }
+}
+
+
+
+
+
+/* page */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.5rem;
+    gap: 0.25rem;
+}
+
+.pagination-btn {
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.25rem;
+    background-color: #1f2937;
+    color: #d1d5db;
+    cursor: pointer;
+    transition-property: color, background-color;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
+
+.pagination-btn:hover {
+    background-color:var(--color3);
+    color: white;
+}
+
+.pagination-btn.active {
+    background-color:var(--color2);
+    color: white;
+}
+
+.pagination-btn.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pagination-btn.disabled:hover {
+    background-color: #1f2937;
+    color: #d1d5db;
+}
+
+
+
+
+
+
+  .sport-page .bet-detail {
+      display: none;
+    }
+    
+ 
+
+.sport-page .bet-detail-title{
+    border-radius: 10px;
+    font-size: 1.2rem;
+    background:#000 url(../images/sports/vs.png) no-repeat center center;
+    height: 150px;
+    background-size: auto 100%;
+    border-radius: 15px;
+    border:  #50477d solid 1px;
+    display: flex;
+}
+@media (max-width: 767px) {
+    .sport-page .show-detail .bet-detail {
+    display: block;
+    }
+    .sport-page .bet-detail-title{
+        font-size: 0.8rem;
+        height: 80px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.sport-page .cube{
+    font-size: 0.8rem;
+    line-height: 1rem;
+    padding: 5px;
+    background-color: #252835;
+    border: #50477d solid 1px;
+    border-radius: 5px;
+    
+}
+@media (max-width: 767px) {
+    .sport-page .cube{
+        font-size: 0.75rem;
+    }
+   
+}
+.sport-page .cube-title{
+    background-color: #00000060;
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    height: 40px;
+    align-items: center;
+    padding: 0 5px;
+    margin-bottom: 8px;
+}
+.sport-page .cube-title .s-left{
+    display: inline-flex;
+    line-height: 20px;
+}
+.sport-page .cube-title .s-left img{
+    margin-right: 5px;
+    border-radius: 2px;
+    max-width: 25px;
+    height: 20px;
+}
+.sport-page .bet-list{
+    margin-bottom: 2px;
+}
+
+
+.sport-page .bet-pick{
+    height: 40px;
+    display: flex; 
+    justify-content: space-between; 
+    flex:1;
+    align-items: center;
+    padding: 0 0.6rem;
+    box-shadow: rgba(0, 0, 0, 0.5) 0px 2px 3px;
+    background: linear-gradient(180deg, #2e2d3c, #222);
+    cursor: pointer;
+    
+}
+@media (max-width: 767px) {
+   
+    .sport-page .bet-pick{
+        padding: 0 0.3rem;
+    }
+}
+.sport-page .bet-pick:hover,.sport-page .bet-btn1:hover {
+    background: linear-gradient(135deg, var(--color1) 0%, var(--color2) 50%, var(--color3) 100%);
+}
+/*  */
+.sport-page .bet-pick.active,.sport-page .bet-btn1.active {
+    background: var(--color2);
+}
+  .sport-page .bet-btn2.active {
+      background: var(--color2);
+     
+    }
+.sport-page .bet-pick.locked,.sport-page .bet-btn1.locked {
+    background: linear-gradient(180deg, #2e2d3c, #222) !important;
+}
+.sport-page .bet-btn0{
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 110px;
+    max-width: 10%;
+    box-shadow: rgba(0, 0, 0, 0.5) 0px 2px 3px;
+    background-color: #222;
+    color: #98baff;
+    font-weight: bolder;
+}
+.sport-page .bet-btn00{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 15%;
+    box-shadow: rgba(0, 0, 0, 0.5) 0px 2px 3px;
+    background-color: #222;
+    color: #98baff;
+    font-weight: bolder;
+    padding: 5px;
+}
+.sport-page .bet-btn1{
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    max-width: 10%;
+    box-shadow: rgba(0, 0, 0, 0.5) 0px 2px 3px;
+    background: linear-gradient(180deg, #2e2d3c, #222);
+    cursor: pointer;
+}
+.sport-page .bet-btn2{
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    box-shadow: rgba(0, 0, 0, 0.5) 0px 2px 3px;
+    background-color: #222;
+    cursor: pointer;
+
+}
+
+
+.sport-page .sport-type .btn-gray{
+    position: relative;
+    border-radius: 8px;
+    width: 80px;
+    padding: 3px;
+    min-width: 60px;
+    padding: 0.2rem 0.2rem 0 0.2rem;
+    font-size: 0.75rem;
+}
+.sport-page .sport-type .btn-gray .s-num{
+    position: absolute;
+    top: 0px;
+    right:0px;
+    width: 25px;
+    height: 18px;
+    background-color: #00000050;
+    z-index: 1;
+    border-radius:  0 8px 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    line-height: 0.8rem;
+    color: #ffffff;
+}
+
+
+
+.sport-page .live-zone.active {
+    border: 1px solid var(--color2);
+    filter: drop-shadow(0px 0px 2px var(--color3));
+}
+.sport-page .live-table{
+   text-align: left;
+   font-size: 0.8rem;
+}
+.sport-page .live-table tr th{
+    padding: 5px 10px;
+    border: 1px solid #50477d;
+    font-size: 1rem;
+}
+.sport-page .live-table tr td{
+    background:#00000050;
+    padding: 5px 10px;
+    border: 1px solid #50477d;
+}
+
+
+   .sport-page .special-more { display: none; }
+
+
+
+.table-type1 tr td{
+     text-align: center;
+   font-size: 0.8rem;
+}
+
+.table-type1 tr td{
+     background:#00000050;
+    padding: 15px 5px;
+    border: 1px solid #50477d;
+}
+.table-type1 tr td.pick{
+    background: #50477d;
+}
+.table-type1 tr th{
+    padding: 5px 10px;
+    border: 1px solid #50477d;
+    font-size: 1rem;
+}
+
+@media (max-width: 767px) {
+    .table-type1 tr td{
+        font-size: 0.7rem;
+    }
+    .table-type1 tr th{
+        font-size: 0.7rem;
+    }
+}

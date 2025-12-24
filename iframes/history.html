@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToTo Club</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../static/css/page.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0F172A',
+                        secondary: '#221e3b',
+                        accent: '#3B82F6',
+                        'accent-light': '#ffff00',
+                        'accent-dark': '#ffff00',
+                        light: '#F8FAFC'
+                    }
+                }
+            }
+        }
+    </script>
+
+</head>
+<body class="bg-black px-1 md:px-0">
+   <div class="bg-card-1 text-white" >
+        <h4 class="text-lg font-semibold p-3">Bet History</h4>
+        <div class="flex items-center gap-1 text-sm text-center overflow-x-auto mb-1  scrollable-area">
+            <span class="btn-gray2 active">Game1</span>
+            <span class="btn-gray2">Game2</span>
+            <span class="btn-gray2">Game3</span>
+            <span class="btn-gray2">Game4</span>
+            <span class="btn-gray2">Game5</span>
+            <span class="btn-gray2">Game6</span>
+            <span class="btn-gray2">Game7</span>
+        </div>
+        <div class="flex items-center justify-end gap-1 text-sm text-center overflow-x-auto mb-1">
+            <span class="btn-gray2"> <i class="fas fa-trash-alt"></i> Delete</span>
+            <span class="btn-gray2"><i class="fas fa-question-circle"></i> QNA</span>
+            <span class="btn-gray2"><i class="fas fa-pencil-alt"></i> Write</span>
+       
+        </div>
+        <div class="overflow-x-auto mb-4 scrollable-area">
+            <table class="min-w-full bg-card-1 table-type1">
+                <tr>
+                    <th>Data</th>
+                    <th>League Name</th>
+                    <th>Home Team</th>
+                    <th>Draw</th>
+                    <th>Away team</th>
+                    <th>Type</th>
+                    <th>Result</th>
+                    <th>Period score</th>
+                    <th>Match Score</th>
+                    <th>Odds</th>
+                    <th>Status</th>
+                </tr>
+                <tr>
+                    <td>2025-10-01 03:00:00</td>
+                    <td>
+                        <span class="flex flex-wrap items-center gap-1 justify-center">
+                            <img src="../static/images/sports/basketball.png" alt="" class="h-5">
+                            <img src="../static/images/cflags/115.png" alt="" class="h-4">
+                            <span>champions-1</span>
+                        </span>
+                    </td>
+                    <td>Team A<span class="text-blue-500">[2.74]</span></td>
+                    <td>3.91</td>
+                    <td class="pick">Team B<span class="text-blue-500">[1.36]</span></td>
+                    <td>Type-1</td>
+                    <td>Away Win</td>
+                    <td>0:1</td>
+                    <td>0:1</td>
+                    <td>2,000</td>
+                    <td class="text-green-200">Win</td>
+                </tr>
+                <tr>
+                    <td>2025-10-01 03:00:00</td>
+                    <td>
+                        <span class="flex flex-wrap items-center gap-1 justify-center">
+                            <img src="../static/images/sports/basketball.png" alt="" class="h-5">
+                            <img src="../static/images/cflags/115.png" alt="" class="h-4">
+                            <span>champions-1</span>
+                        </span>
+                    </td>
+                    <td class="pick">Team A<span class="text-blue-500">[2.74]</span></td>
+                    <td>3.91</td>
+                    <td>Team B<span class="text-blue-500">[1.36]</span></td>
+                    <td>Type-1</td>
+                    <td>Away Win</td>
+                    <td>0:1</td>
+                    <td>0:1</td>
+                    <td>2,000</td>
+                    <td class="text-green-200">Win</td>
+                </tr>
+                <tr>
+                    <td>2025-10-01 03:00:00</td>
+                    <td>
+                        <span class="flex flex-wrap items-center gap-1 justify-center">
+                            <img src="../static/images/sports/soccer.png" alt="" class="h-5">
+                            <img src="../static/images/cflags/116.png" alt="" class="h-4">
+                            <span>champions-1</span>
+                        </span>
+                    </td>
+                    <td>Team A<span class="text-blue-500">[2.74]</span></td>
+                    <td>3.91</td>
+                    <td class="pick">Team B<span class="text-blue-500">[1.36]</span></td>
+                    <td>Type-1</td>
+                    <td>Away Win</td>
+                    <td>0:1</td>
+                    <td>0:1</td>
+                    <td>2,000</td>
+                    <td class="text-red-400">Lose</td>
+                </tr>
+                <tr>
+                    <td>2025-10-01 03:00:00</td>
+                    <td>
+                        <span class="flex flex-wrap items-center gap-1 justify-center">
+                            <img src="../static/images/sports/basketball.png" alt="" class="h-5">
+                            <img src="../static/images/cflags/115.png" alt="" class="h-4">
+                            <span>champions-1</span>
+                        </span>
+                    </td>
+                    <td>Team A<span class="text-blue-500">[2.74]</span></td>
+                    <td>3.91</td>
+                    <td class="pick">Team B<span class="text-blue-500">[1.36]</span></td>
+                    <td>Type-1</td>
+                    <td>Away Win</td>
+                    <td>0:1</td>
+                    <td>0:1</td>
+                    <td>2,000</td>
+                    <td class="text-green-200">Win</td>
+                </tr>
+            </table>
+        </div>
+        <div class="flex items-center gap-2 ml-2">
+            <input  type="checkbox"  class="w-5 h-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+            <span class="text-xs">Bet Time: 2025-09-30 22:53:31 Expected Win: (Bet 10,000 x Odds 15.20) = 152,000 Result Win: 0 Pending</span>
+        </div>
+        
+        <div class="pagination pb-3">
+            <button class="pagination-btn disabled">
+                <i class="fa fa-angle-left"></i>
+            </button>
+            <button class="pagination-btn active">1</button>
+            <button class="pagination-btn">2</button>
+            <button class="pagination-btn">3</button>
+            <button class="pagination-btn">
+                <i class="fa fa-angle-right"></i>
+            </button>
+        </div>
+        
+    </div>
+</body>
+</html>

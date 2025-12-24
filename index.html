@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToTo Club</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./static/css/main.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0F172A',
+                        secondary: '#221e3b',
+                        accent: '#3B82F6',
+                        'accent-light': '#ffff00',
+                        'accent-dark': '#ffff00',
+                        light: '#F8FAFC'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        img {
+            opacity: 0.01!important;
+        }
+    </style>
+
+</head>
+<body class="bg-black text-light font-sans">
+    <!-- header -->
+    <header class="bg-black text-light h-16 md:h-20 fixed top-0 left-0 right-0 z-50 border-b border-gray-700">
+        <div class="w-full px-4 h-full flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center justify-center head-logo">
+                <a href="index.html">
+                    <img src="./static/images/main/logo.png" alt="" class="h-14 md:h-20">  
+                </a>
+            </div>
+            
+                <!-- mobile head btn-->
+
+                <button id="side-toggle-left" class="side-toggle-btn side-toggle-left md:hidden">
+                    <i class="fa fa-bars"></i>
+                </button>
+                <button id="side-toggle-right" class="side-toggle-btn side-toggle-right md:hidden">
+                    <i class="fa fa-user"></i>
+                </button>
+                <!-- mobile language -->
+                <div class="relative group md:hidden right-10 h-10 mt-7">
+                    <a href="#" class="transition-colors flex items-center">
+                        <img src="./static/images/main/flag-01.png" alt="" class="w-6 h-4 mr-1 rounded-sm">
+                        <i class="fa fa-angle-down ml-1 text-xs"></i>
+                    </a>
+                    <div class="absolute right-0 mt-1 w-16 bg-gray-700/80 rounded-md shadow-lg hidden group-hover:block z-40">
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-black/25">
+                            <img src="./static/images/main/flag-01.png" alt="" class="w-6 h-4 mr-1 rounded-sm">
+                        </a>
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-black/25">
+                            <img src="./static/images/main/flag-02.png" alt="" class="w-6 h-4 mr-1 rounded-sm">
+                        </a>
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-black/25">
+                            <img src="./static/images/main/flag-03.png" alt="" class="w-6 h-4 mr-1 rounded-sm">
+                        </a>
+                    </div>
+                </div>
+            <!-- header right menu - pc -->
+            <nav class="hidden md:flex items-center  text-sm">
+                <a href="#" class="mr-5 page-item" data-page="letter"><i class="fa fa-envelope mr-1"></i>LETTER</a>
+                <a href="#" class="mr-5 page-item" data-page="deposit"><i class="fa fa-piggy-bank mr-1"></i>DEPOSIT</a>
+                <a href="#" class="mr-5 page-item" data-page="withdraw"><i class="fa fa-money-bill-wave mr-1"></i>WITHDRAW</a>
+                <a href="#" class="mr-5 page-item" data-page="point"><i class="fa fa-coins mr-1"></i>POINT</a>
+                <a href="#" class="mr-5 page-item" data-page="notice"><i class="fa fa-bullhorn mr-1"></i>NOTICE</a>
+                <a href="#" class="mr-5 page-item" data-page="event"><i class="fa fa-gift mr-1"></i>EVENT</a>
+                <a href="#" class="mr-5 page-item" data-page="qna"><i class="fa fa-question-circle mr-1"></i>QNA</a>
+
+                
+                <button class="btn-hollow rounded-full mr-2 modal-trigger" data-modal="login-modal">
+                    <i class="fa fa-right-to-bracket mr-2"></i>LOGIN
+                </button>
+                <button class="btn-solid rounded-full mr-2 modal-trigger" data-modal="register-modal">
+                    <i class="fa fa-user-plus mr-2"></i>REGISTER
+                </button>
+                <button class="btn-hollow rounded-full mr-5 modal-trigger" data-modal="consult-modal">
+                    <i class="fa fa-comments mr-2"></i>CONSULT
+                </button>
+                <!-- login after -->
+                <!-- <button class="btn-hollow rounded-full mr-2 page-item" data-page="profile">
+                    <i class="fa fa-user mr-2"></i>Profile
+                </button>
+                <button class="btn-solid rounded-full mr-2">
+                    <i class="fa fa-handshake-angle mr-2"></i>Partner
+                </button> -->
+                <div class="btn-hollow relative group">
+                    <a href="#" class="transition-colors flex items-center">
+                        <img src="./static/images/main/flag-01.png" alt="" class="w-6 h-4 mr-1 rounded-sm"> ENGLISH
+                        <i class="fa fa-angle-down ml-1 text-xs"></i>
+                    </a>
+                    <div class="absolute right-0 mt-1 w-32 bg-gray-700/80 rounded-md shadow-lg hidden group-hover:block z-40">
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-black/25 inline-flex w-full">
+                            <img src="./static/images/main/flag-02.png" alt="" class="w-6 h-4 mt-0.5 mr-1 rounded-sm">
+                            中文
+                        </a>
+                        <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-black/25 inline-flex w-full">
+                            <img src="./static/images/main/flag-01.png" alt="" class="w-6 h-4 mt-0.5 mr-1 rounded-sm">
+                            English
+                        </a>
+                    </div>
+                </div>
+            </nav>
+            
+            
+        </div>
+        
+        
+    </header>
+
+    <!-- nav -->
+    <nav class="bg-nav-1 text-light shadow-md h-10 fixed top-16 md:top-20 left-0 right-0 z-30 border-b border-gray-700">
+        <!-- mobile login before -->
+        <div class="grid grid-cols-3 md:hidden text-sm ">
+            <div class="h-10 flex items-center justify-center cursor-pointer modal-trigger" data-modal="login-modal">
+                <i class="fa fa-right-to-bracket mr-2"></i>LOGIN
+            </div>
+            <div class="h-10 flex items-center justify-center cursor-pointer modal-trigger" data-modal="register-modal">
+                <i class="fa fa-user-plus mr-2"></i>REGISTER
+            </div>
+            <div class="h-10 flex items-center justify-center cursor-pointer modal-trigger" data-modal="consult-modal">
+                <i class="fa fa-comments mr-2"></i>CONSULT
+            </div>
+        </div>
+
+        <!-- mobile login after -->
+        <!-- <div class="h-10 flex items-center justify-between px-4 text-sm md:hidden">
+            <div class="cursor-pointer page-item" data-page="deposit">
+                <i class="fa fa-credit-card mr-1"></i>Amount 1,805,210 <i class="fa fa-refresh"></i>
+            </div>
+            <div class="cursor-pointer page-item" data-page="point">
+                <i class="fa fa-coins mr-1"></i>Point 6,000
+            </div>
+        </div> -->
+
+        <div class="w-full px-4 h-full hidden md:flex">
+            <ul class="flex space-x-1 overflow-x-auto h-full items-center font-bold justify-center w-full">
+                <li class="game-category-item active page-item" data-page="domestic">DOMESTIC</li>
+                <li class="game-category-item page-item" data-page="abroad">ABROAD</li>
+                <li class="game-category-item page-item" data-page="live">LIVE</li>
+                <li class="game-category-item page-item" data-page="special">SPECIAL</li>
+                <li class="game-category-item page-item" data-page="realtime">REALTIME</li>
+                <li class="game-category-item page-item" data-page="casino">CASINO</li>
+                <li class="game-category-item page-item" data-page="slot">SLOT</li>
+                <li class="game-category-item page-item" data-page="mini">MINI</li>
+                <li class="game-category-item page-item" data-page="history">HISTORY</li>
+                <li class="game-category-item page-item" data-page="result">RESULT</li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- overlay -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-30 hidden md:hidden"></div>
+
+    <!-- main -->
+    <main class="w-full pt-28 md:pt-32 pb-0 px-0">
+        <div class="flex flex-col md:flex-row ">
+            <!-- mobile cart btn -->
+            <button class="fixed bottom-3 left-3 bg-purple-500/50 text-white rounded-full p-3  shadow-lg hover:shadow-xl  hover:scale-105 transition-all  md:hidden  z-50" id="side-toggle-right2">                               
+                <i class="fa fa-shopping-cart text-xl"></i>      
+                 <span class="absolute -top-1 -right-1 bg-red-700 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center"> 2 </span>
+            </button>
+
+
+
+            <!-- sidebar left -->
+            <aside id="sidebar-left" class="sidebar-left abc sidebar-hide-left md:translate-x-0 md:static md:w-72 border-r border-gray-700">
+                <div class="">
+                    <div class="flex grid-cols-2 gap-0.5">
+                        <div class="hover:opacity-70 cursor-pointer page-item" data-page="casino"><img src="./static/images/main/btn_casino.png" alt="" class="w-100"></div>
+                        <div class="hover:opacity-70 cursor-pointer page-item" data-page="slot"><img src="./static/images/main/btn_slot.png" alt="" class="w-100"></div>
+                    </div>
+                    <div class="flex grid grid-cols-3 gap-0.5 text-[13px] mt-1 sidebar-left-menu">
+                        <div class="bg-card-3 hover:opacity-70 page-item" data-page="deposit">
+                            <i class="fa fa-piggy-bank mr-1"></i>Deposit
+                        </div>
+                        <div class="bg-card-3 hover:opacity-70 page-item" data-page="withdraw">
+                            <i class="fa fa-money-bill-wave mr-1"></i>Withdraw
+                        </div>
+                        <div class="bg-card-3 hover:opacity-70 page-item" data-page="qna">
+                            <i class="fa fa-question-circle mr-1"></i>QNA
+                        </div>
+                        <div class="bg-card-2 page-item" data-page="domestic">Domestic</div>
+                        <div class="bg-card-2 page-item" data-page="abroad">Abroad</div>
+                        <div class="bg-card-2 page-item" data-page="live">Live</div>
+                        <div class="bg-card-2 page-item" data-page="special">Special</div>
+                        <div class="bg-card-2 page-item" data-page="realtime">Realtime</div>
+                        <div class="bg-card-2 page-item" data-page="casino">Casino</div>
+                        <div class="bg-card-2 page-item" data-page="slot">Slot</div>
+                        <div class="bg-card-2 page-item" data-page="mini">Mini</div>
+                        <div class="bg-card-2 page-item" data-page="history">History</div>
+                        <div class="bg-card-2 page-item" data-page="result">Result</div>
+                        <div class="bg-card-2 page-item" data-page="point">Point</div>
+                        <div class="bg-card-2 page-item" data-page="notice">Notice</div>
+                        <div class="bg-card-2 page-item" data-page="event">Event</div>
+                        <div class="bg-card-2 page-item" data-page="qna">Qna</div>
+                        <div class="bg-card-2 page-item" data-page="letter">Letter</div>
+                        
+
+                    </div>
+                    <div class="flex justify-between items-center mt-1 text-[13px]">
+                        <input type="text" placeholder="search game" class="px-2 py-1 rounded-l-sm bg-black text-white border border-gray-700 w-full"> <button class="btn-hollow px-2 py-1 rounded-r-sm whitespace-nowrap">Search</button>
+                    </div>
+                    <h2 class="text-md font-semibold pb-1 text-light border-b border-gray-700 mt-2 mb-1">Major Matches</h2>
+                    
+                    <!-- game list -->
+                    <ul class="sport-categories bg-card-1 text-[13px]">
+                        <li class="border-b border-gray-700 page-item" data-page="abroad">
+                            <div class="sport-category-item flex justify-between items-center h-10">
+                                <span class="flex"><img src="./static/images/sports/ufc.png" alt="" class="h-5 mr-1"> 》 UFC Fight Night</span>
+                                <button class="btn-hollow px-2 py-0.5 rounded-md text-[13px]">3</button>
+                            </div>
+                        </li>
+                        <li class="border-b border-gray-700 page-item" data-page="abroad">
+                            <div class="sport-category-item flex justify-between items-center h-10">
+                                <span class="flex"><img src="./static/images/sports/tennis.png" alt="" class="h-5 mr-1"> 》 MLB</span>
+                                <button class="btn-hollow px-2 py-0.5 rounded-md text-[13px]">25</button>
+                            </div>
+                        </li>
+                        <li class="border-b border-gray-700 page-item" data-page="abroad">
+                            <div class="sport-category-item flex justify-between items-center h-10">
+                                <span class="flex"><img src="./static/images/sports/basketball.png" alt="" class="h-5 mr-1"> 》 NBA</span>
+                                <button class="btn-hollow px-2 py-0.5 rounded-md text-[13px]">163</button>
+                            </div>
+                        </li>
+                        <li class="border-b border-gray-700 page-item" data-page="abroad">
+                            <div class="sport-category-item flex justify-between items-center h-10">
+                                <span class="flex"><img src="./static/images/sports/basketball.png" alt="" class="h-5 mr-1"> 》 KBL</span>
+                                <button class="btn-hollow px-2 py-0.5 rounded-md text-[13px]">9</button>
+                            </div>
+                        </li>
+                        <li class="border-b border-gray-700 page-item" data-page="abroad">
+                            <div class="sport-category-item flex justify-between items-center h-10">
+                                <span class="flex"><img src="./static/images/sports/ice.png" alt="" class="h-5 mr-1"> 》 KHL</span>
+                                <button class="btn-hollow px-2 py-0.5 rounded-md text-[13px]">0</button>
+                            </div>
+                        </li>
+                        <li class="border-b border-gray-700 page-item" data-page="abroad">
+                            <div class="sport-category-item flex justify-between items-center h-10">
+                                <span class="flex"><img src="./static/images/sports/soccer.png" alt="" class="h-5 mr-1"> 》 NFL</span>
+                                <button class="btn-hollow px-2 py-0.5 rounded-md text-[13px]">2</button>
+                            </div>
+                        </li>
+                        <li class="border-b border-gray-700 page-item" data-page="abroad">
+                            <div class="sport-category-item flex justify-between items-center h-10">
+                                <span class="flex"><img src="./static/images/sports/football.png" alt="" class="h-5 mr-1"> 》 Saudi League</span>
+                                <button class="btn-hollow px-2 py-0.5 rounded-md text-[13px]">30</button>
+                            </div>
+                        </li>
+                       
+                    </ul>
+                     <h2 class="text-md font-semibold pb-1 text-light border-b border-gray-700 mt-2 mb-1 flex justify-between items-center">
+                        Today's Match
+                        <span class="text-[13px] font-medium" id="current-time"></span>
+                    </h2>
+                    
+                    <!-- game list -->
+                    <ul class="sport-categories bg-card-1 text-[13px]">
+                        <!-- list -->
+                        <li class="border-b border-gray-700">
+                            <div class="sport-category-item flex justify-between items-center h-10">
+                                <span class="flex"><img src="./static/images/sports/football.png" alt="" class="h-5 mr-1">Football</span>
+                                <button class="btn-hollow px-2 py-0.5 rounded-md text-[13px]">175</button>
+                            </div>
+                            <ul class="ul-country hidden">
+                                <li class="">
+                                    <div class="country-item flex justify-between items-center">
+                                        <span class="flex items-center"><img src="./static/images/cflags/1.png" alt="" class="h-3 mr-1">country-1</span>
+                                        <button>69</button>
+                                    </div>
+                                    <ul class="ul-champions hidden">
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-1</span>
+                                            <button>3</button>
+                                        </li>
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-2</span>
+                                            <button>52</button>
+                                        </li>
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-3</span>
+                                            <button>6</button>
+                                        </li>
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-4</span>
+                                            <button>11</button>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li class="">
+                                    <div class="country-item flex justify-between items-center">
+                                        <span class="flex items-center"><img src="./static/images/cflags/103.png" alt="" class="h-3 mr-1">country-2</span>
+                                        <button>75</button>
+                                    </div>
+                                    <ul class="ul-champions hidden">
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-1</span>
+                                            <button>43</button>
+                                        </li>
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-2</span>
+                                            <button>11</button>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li class="">
+                                    <div class="country-item flex justify-between items-center">
+                                        <span class="flex items-center"><img src="./static/images/cflags/146.png" alt="" class="h-3 mr-1">country-3</span>
+                                        <button>96</button>
+                                    </div>
+                                    <ul class="ul-champions hidden">
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-1</span>
+                                            <button>43</button>
+                                        </li>
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-2</span>
+                                            <button>11</button>
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="border-b border-gray-700">
+                            <div class="sport-category-item flex justify-between items-center h-10">
+                                <span class="flex"><img src="./static/images/sports/tennis.png" alt="" class="h-5 mr-1">Tennis</span>
+                                <button class="btn-hollow px-2 py-0.5 rounded-md text-[13px]">25</button>
+                            </div>
+                            <ul class="ul-country hidden">
+                                <li class="">
+                                    <div class="country-item flex justify-between items-center">
+                                        <span class="flex items-center"><img src="./static/images/cflags/116.png" alt="" class="h-3 mr-1">country-1</span>
+                                        <button>10</button>
+                                    </div>
+                                    <ul class="ul-champions hidden">
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-1</span>
+                                            <button>3</button>
+                                        </li>
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-2</span>
+                                            <button>2</button>
+                                        </li>
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-3</span>
+                                            <button>6</button>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li class="">
+                                    <div class="country-item flex justify-between items-center">
+                                        <span class="flex items-center"><img src="./static/images/cflags/168.png" alt="" class="h-3 mr-1">country-2</span>
+                                        <button>20</button>
+                                    </div>
+                                    <ul class="ul-champions hidden">
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-1</span>
+                                            <button>16</button>
+                                        </li>
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-2</span>
+                                            <button>4</button>
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="border-b border-gray-700">
+                            <div class="sport-category-item flex justify-between items-center h-10">
+                                <span class="flex"><img src="./static/images/sports/basketball.png" alt="" class="h-5 mr-1">Basketball</span>
+                                <button class="btn-hollow px-2 py-0.5 rounded-md text-[13px]">35</button>
+                            </div>
+                            <ul class="ul-country hidden">
+                                <li class="">
+                                    <div class="country-item flex justify-between items-center">
+                                        <span class="flex items-center"><img src="./static/images/cflags/131.png" alt="" class="h-3 mr-1">country-1</span>
+                                        <button>10</button>
+                                    </div>
+                                    <ul class="ul-champions hidden">
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-1</span>
+                                            <button>3</button>
+                                        </li>
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-2</span>
+                                            <button>2</button>
+                                        </li>
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-3</span>
+                                            <button>6</button>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li class="">
+                                    <div class="country-item flex justify-between items-center">
+                                        <span class="flex items-center"><img src="./static/images/cflags/115.png" alt="" class="h-3 mr-1">country-2</span>
+                                        <button>20</button>
+                                    </div>
+                                    <ul class="ul-champions hidden">
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-1</span>
+                                            <button>16</button>
+                                        </li>
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-2</span>
+                                            <button>4</button>
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="border-b border-gray-700">
+                            <div class="sport-category-item flex justify-between items-center h-10">
+                                <span class="flex"><img src="./static/images/sports/volleyball.png" alt="" class="h-5 mr-1">Volleyball</span>
+                                <button class="btn-hollow px-2 py-0.5 rounded-md text-[13px]">0</button>
+                            </div>
+                            <ul class="ul-country hidden">
+                                <li class="">
+                                    <div class="country-item flex justify-between items-center">
+                                        <span class="flex items-center"><img src="./static/images/cflags/131.png" alt="" class="h-3 mr-1">country-1</span>
+                                        <button>0</button>
+                                    </div>
+                                    <ul class="ul-champions hidden">
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-1</span>
+                                            <button>0</button>
+                                        </li>
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-2</span>
+                                            <button>0</button>
+                                        </li>
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-3</span>
+                                            <button>0</button>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li class="">
+                                    <div class="country-item flex justify-between items-center">
+                                        <span class="flex items-center"><img src="./static/images/cflags/115.png" alt="" class="h-3 mr-1">country-2</span>
+                                        <button>0</button>
+                                    </div>
+                                    <ul class="ul-champions hidden">
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-1</span>
+                                            <button>0</button>
+                                        </li>
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-2</span>
+                                            <button>0</button>
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="border-b border-gray-700">
+                            <div class="sport-category-item flex justify-between items-center h-10">
+                                <span class="flex"><img src="./static/images/sports/ice.png" alt="" class="h-5 mr-1">Ice Hockey</span>
+                                <button class="btn-hollow px-2 py-0.5 rounded-md text-[13px]">0</button>
+                            </div>
+                            <ul class="ul-country hidden">
+                                <li class="">
+                                    <div class="country-item flex justify-between items-center">
+                                        <span class="flex items-center"><img src="./static/images/cflags/131.png" alt="" class="h-3 mr-1">country-1</span>
+                                        <button>0</button>
+                                    </div>
+                                    <ul class="ul-champions hidden">
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-1</span>
+                                            <button>0</button>
+                                        </li>
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-2</span>
+                                            <button>0</button>
+                                        </li>
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-3</span>
+                                            <button>0</button>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li class="">
+                                    <div class="country-item flex justify-between items-center">
+                                        <span class="flex items-center"><img src="./static/images/cflags/115.png" alt="" class="h-3 mr-1">country-2</span>
+                                        <button>0</button>
+                                    </div>
+                                    <ul class="ul-champions hidden">
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-1</span>
+                                            <button>0</button>
+                                        </li>
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-2</span>
+                                            <button>0</button>
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="border-b border-gray-700">
+                            <div class="sport-category-item flex justify-between items-center h-10">
+                                <span class="flex"><img src="./static/images/sports/esports.png" alt="" class="h-5 mr-1">Esports</span>
+                                <button class="btn-hollow px-2 py-0.5 rounded-md text-[13px]">0</button>
+                            </div>
+                            <ul class="ul-country hidden">
+                                <li class="">
+                                    <div class="country-item flex justify-between items-center">
+                                        <span class="flex items-center"><img src="./static/images/cflags/131.png" alt="" class="h-3 mr-1">country-1</span>
+                                        <button>0</button>
+                                    </div>
+                                    <ul class="ul-champions hidden">
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-1</span>
+                                            <button>0</button>
+                                        </li>
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-2</span>
+                                            <button>0</button>
+                                        </li>
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-3</span>
+                                            <button>0</button>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li class="">
+                                    <div class="country-item flex justify-between items-center">
+                                        <span class="flex items-center"><img src="./static/images/cflags/115.png" alt="" class="h-3 mr-1">country-2</span>
+                                        <button>0</button>
+                                    </div>
+                                    <ul class="ul-champions hidden">
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-1</span>
+                                            <button>0</button>
+                                        </li>
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-2</span>
+                                            <button>0</button>
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="border-b border-gray-700">
+                            <div class="sport-category-item flex justify-between items-center h-10">
+                                <span class="flex"><img src="./static/images/sports/soccer.png" alt="" class="h-5 mr-1">Soccer</span>
+                                <button class="btn-hollow px-2 py-0.5 rounded-md text-[13px]">0</button>
+                            </div>
+                            <ul class="ul-country hidden">
+                                <li class="">
+                                    <div class="country-item flex justify-between items-center">
+                                        <span class="flex items-center"><img src="./static/images/cflags/131.png" alt="" class="h-3 mr-1">country-1</span>
+                                        <button>0</button>
+                                    </div>
+                                    <ul class="ul-champions hidden">
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-1</span>
+                                            <button>0</button>
+                                        </li>
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-2</span>
+                                            <button>0</button>
+                                        </li>
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-3</span>
+                                            <button>0</button>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li class="">
+                                    <div class="country-item flex justify-between items-center">
+                                        <span class="flex items-center"><img src="./static/images/cflags/115.png" alt="" class="h-3 mr-1">country-2</span>
+                                        <button>0</button>
+                                    </div>
+                                    <ul class="ul-champions hidden">
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-1</span>
+                                            <button>0</button>
+                                        </li>
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-2</span>
+                                            <button>0</button>
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="border-b border-gray-700">
+                            <div class="sport-category-item flex justify-between items-center h-10">
+                                <span class="flex"><img src="./static/images/sports/boxing.png" alt="" class="h-5 mr-1">Boxing</span>
+                                <button class="btn-hollow px-2 py-0.5 rounded-md text-[13px]">0</button>
+                            </div>
+                            <ul class="ul-country hidden">
+                                <li class="">
+                                    <div class="country-item flex justify-between items-center">
+                                        <span class="flex items-center"><img src="./static/images/cflags/131.png" alt="" class="h-3 mr-1">country-1</span>
+                                        <button>0</button>
+                                    </div>
+                                    <ul class="ul-champions hidden">
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-1</span>
+                                            <button>0</button>
+                                        </li>
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-2</span>
+                                            <button>0</button>
+                                        </li>
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-3</span>
+                                            <button>0</button>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li class="">
+                                    <div class="country-item flex justify-between items-center">
+                                        <span class="flex items-center"><img src="./static/images/cflags/115.png" alt="" class="h-3 mr-1">country-2</span>
+                                        <button>0</button>
+                                    </div>
+                                    <ul class="ul-champions hidden">
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-1</span>
+                                            <button>0</button>
+                                        </li>
+                                        <li class="champions-item flex justify-between items-center page-item" data-page="abroad">
+                                            <span>champions-2</span>
+                                            <button>0</button>
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+
+                    </ul>
+                </div>
+            </aside>
+            <!-- lg sidebar btn -->
+            <div class="pc-siderbar-left-btn">
+                <img src="./static/images/main/btn-left.png" alt="">
+            </div>
+            <!-- Middle content area -->
+            <section class="flex-1 md:mx-2 bg-black shadow-md main-content">
+                <!-- content -->
+                <div id="content-container" class="w-full h-full">
+                    <div class="px-1 md:px-0">
+                            <!-- carousel -->
+                        <div class="carousel-container">
+                            <div class="carousel-slides">
+                                <!-- slide1 -->
+                                <div class="carousel-slide">
+                                    <img src="./static/images/main/banner-01.png" alt="" class="carousel-image">
+                                </div>
+                                <!-- slide2 -->
+                                <div class="carousel-slide">
+                                    <img src="./static/images/main/banner-02.png" alt="" class="carousel-image">
+                                </div>
+                                <!-- slide3 -->
+                                <div class="carousel-slide">
+                                    <img src="./static/images/main/banner-03.png" alt="" class="carousel-image">
+                                </div>
+                                <!-- slide4 -->
+                                <div class="carousel-slide">
+                                    <img src="./static/images/main/banner-04.png" alt="" class="carousel-image">
+                                </div>
+                            </div>
+                            
+                            <!-- carousel control -->
+                            <div class="carousel-control left-2" id="carousel-prev">
+                                <i class="fa fa-angle-left text-xl"></i>
+                            </div>
+                            <div class="carousel-control right-2" id="carousel-next">
+                                <i class="fa fa-angle-right text-xl"></i>
+                            </div>
+                            
+                            <!-- carousel control -->
+                            <div class="absolute bottom-4 left-0 right-0 flex justify-center space-x-2">
+                                <div class="carousel-indicator active" data-index="0"></div>
+                                <div class="carousel-indicator" data-index="1"></div>
+                                <div class="carousel-indicator" data-index="2"></div>
+                                <div class="carousel-indicator" data-index="3"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- 3 message -->
+
+                        <div class="hidden  md:grid grid-cols-1 md:grid-cols-3 gap-2 mb-2">
+                            <!-- notice -->
+                            <div class="footer-mega shadow-sm">
+                                <div class="">
+                                    <h2 class="mb-1 bg-card-4 rounded-md px-2 py-1.5 flex justify-between items-center">
+                                        <span class="font-bold text-md"><i class="fa fa-bullhorn mr-2"></i>Notice</span>
+                                        <span class="text-sm cursor-pointer">More>></span>
+                                    </h2>
+                                    <div class="space-y-0 rounded-md bg-card-5 p-3">
+                                        <div class="info-item modal-trigger" data-modal="notice-modal">
+                                            <a href="#" class="info-text">New Match:Barceiona Vs Real Madridna Vs Real Madrid</a>
+                                            <span class="info-time">2025-7-31</span>
+                                        </div>
+                                        <div class="info-item modal-trigger" data-modal="notice-modal">
+                                            <a href="#" class="info-text">Laker vs Celtics Just Added!</a>
+                                            <span class="info-time">2025-8-15</span>
+                                        </div>
+                                        <div class="info-item modal-trigger" data-modal="notice-modal">
+                                            <a href="#" class="info-text">🏏 India vs Pakistan: High-Stakes Clash!</a>
+                                            <span class="info-time">2025-8-20</span>
+                                        </div>
+                                        <div class="info-item modal-trigger" data-modal="notice-modal">
+                                            <a href="#" class="info-text">New Match:Barceiona Vs Real Madridna Vs Real Madrid</a>
+                                            <span class="info-time">2025-8-21</span>
+                                        </div>
+                                        <div class="info-item modal-trigger" data-modal="notice-modal">
+                                            <a href="#" class="info-text">Laker vs Celtics Just Added!</a>
+                                            <span class="info-time">2025-8-23</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                            </div>
+
+                            
+
+                            <!-- realtime -->
+                            <div class="footer-mega shadow-sm">
+                                <div class="">
+                                    <h2 class="mb-1 bg-card-4 rounded-md px-2 py-1.5 flex justify-between items-center">
+                                        <span class="font-bold text-md"><i class="fa fa-bullhorn mr-2"></i>Real-time</span>
+                                    </h2>
+                                    
+                                    <div class="realtime-scroll-container rounded-md bg-card-5">
+                                        <div class="realtime-scroll">
+                                            <div class="space-y-0">
+                                                <div class="realtime-item">
+                                                    <div class="realtime-info">
+                                                        <span class="realtime-name">Kex***t</span>
+                                                        <span class="realtime-status bg-green-900/30 text-green-400">Deposit</span>
+                                                    </div>
+                                                    <div class="realtime-stats">
+                                                        <div class="realtime-money">800,000</div>
+                                                        <div class="realtime-time">08:45:22</div>
+                                                    </div>
+                                                </div>
+                                                <div class="realtime-item">
+                                                    <div class="realtime-info">
+                                                        <span class="realtime-name">Pt***m</span>
+                                                        <span class="realtime-status bg-red-700/30 text-red-300">Withdraw</span>
+                                                    </div>
+                                                    <div class="realtime-stats">
+                                                        <div class="realtime-money">100,000,000</div>
+                                                        <div class="realtime-time">08:45:50</div>
+                                                    </div>
+                                                </div>
+                                                <div class="realtime-item">
+                                                    <div class="realtime-info">
+                                                        <span class="realtime-name">MN***m</span>
+                                                        <span class="realtime-status bg-red-700/30 text-red-300">Withdraw</span>
+                                                    </div>
+                                                    <div class="realtime-stats">
+                                                        <div class="realtime-money">77,000,000</div>
+                                                        <div class="realtime-time">08:45:52</div>
+                                                    </div>
+                                                </div>
+                                                <div class="realtime-item">
+                                                    <div class="realtime-info">
+                                                        <span class="realtime-name">EE***r</span>
+                                                        <span class="realtime-status bg-green-900/30 text-green-400">Deposit</span>
+                                                    </div>
+                                                    <div class="realtime-stats">
+                                                        <div class="realtime-money">100,000</div>
+                                                        <div class="realtime-time">08:52:35</div>
+                                                    </div>
+                                                </div>
+                                                <div class="realtime-item">
+                                                    <div class="realtime-info">
+                                                        <span class="realtime-name">by***a</span>
+                                                        <span class="realtime-status bg-green-900/30 text-green-400">Deposit</span>
+                                                    </div>
+                                                    <div class="realtime-stats">
+                                                        <div class="realtime-money">888,000</div>
+                                                        <div class="realtime-time">08:55:37</div>
+                                                    </div>
+                                                </div>
+                                                <div class="realtime-item">
+                                                    <div class="realtime-info">
+                                                        <span class="realtime-name">Zx***x</span>
+                                                        <span class="realtime-status bg-green-900/30 text-green-400">Deposit</span>
+                                                    </div>
+                                                    <div class="realtime-stats">
+                                                        <div class="realtime-money">756,000</div>
+                                                        <div class="realtime-time">08:58:17</div>
+                                                    </div>
+                                                </div>
+                                                <div class="realtime-item">
+                                                    <div class="realtime-info">
+                                                        <span class="realtime-name">Xx***m</span>
+                                                        <span class="realtime-status bg-red-700/30 text-red-300">Withdraw</span>
+                                                    </div>
+                                                    <div class="realtime-stats">
+                                                        <div class="realtime-money">3,000,000</div>
+                                                        <div class="realtime-time">09:20:51</div>
+                                                    </div>
+                                                </div>
+                                                <div class="realtime-item">
+                                                    <div class="realtime-info">
+                                                        <span class="realtime-name">Kex***t</span>
+                                                        <span class="realtime-status bg-green-900/30 text-green-400">Deposit</span>
+                                                    </div>
+                                                    <div class="realtime-stats">
+                                                        <div class="realtime-money">800,000</div>
+                                                        <div class="realtime-time">08:45:22</div>
+                                                    </div>
+                                                </div>
+                                                <div class="realtime-item">
+                                                    <div class="realtime-info">
+                                                        <span class="realtime-name">Pt***m</span>
+                                                        <span class="realtime-status bg-red-700/30 text-red-300">Withdraw</span>
+                                                    </div>
+                                                    <div class="realtime-stats">
+                                                        <div class="realtime-money">100,000,000</div>
+                                                        <div class="realtime-time">08:45:50</div>
+                                                    </div>
+                                                </div>
+                                                <div class="realtime-item">
+                                                    <div class="realtime-info">
+                                                        <span class="realtime-name">MN***m</span>
+                                                        <span class="realtime-status bg-red-700/30 text-red-300">Withdraw</span>
+                                                    </div>
+                                                    <div class="realtime-stats">
+                                                        <div class="realtime-money">77,000,000</div>
+                                                        <div class="realtime-time">08:45:52</div>
+                                                    </div>
+                                                </div>
+                                                <div class="realtime-item">
+                                                    <div class="realtime-info">
+                                                        <span class="realtime-name">EE***r</span>
+                                                        <span class="realtime-status bg-green-900/30 text-green-400">Deposit</span>
+                                                    </div>
+                                                    <div class="realtime-stats">
+                                                        <div class="realtime-money">100,000</div>
+                                                        <div class="realtime-time">08:52:35</div>
+                                                    </div>
+                                                </div>
+                                                <div class="realtime-item">
+                                                    <div class="realtime-info">
+                                                        <span class="realtime-name">by***a</span>
+                                                        <span class="realtime-status bg-green-900/30 text-green-400">Deposit</span>
+                                                    </div>
+                                                    <div class="realtime-stats">
+                                                        <div class="realtime-money">888,000</div>
+                                                        <div class="realtime-time">08:55:37</div>
+                                                    </div>
+                                                </div>
+                                                <div class="realtime-item">
+                                                    <div class="realtime-info">
+                                                        <span class="realtime-name">Zx***x</span>
+                                                        <span class="realtime-status bg-green-900/30 text-green-400">Deposit</span>
+                                                    </div>
+                                                    <div class="realtime-stats">
+                                                        <div class="realtime-money">756,000</div>
+                                                        <div class="realtime-time">08:58:17</div>
+                                                    </div>
+                                                </div>
+                                                <div class="realtime-item">
+                                                    <div class="realtime-info">
+                                                        <span class="realtime-name">Xx***m</span>
+                                                        <span class="realtime-status bg-red-700/30 text-red-300">Withdraw</span>
+                                                    </div>
+                                                    <div class="realtime-stats">
+                                                        <div class="realtime-money">3,000,000</div>
+                                                        <div class="realtime-time">09:20:51</div>
+                                                    </div>
+                                                </div>
+                                                
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <!-- event -->
+                            <div class="footer-mega shadow-sm">
+                                <div class="">
+                                    <h2 class="mb-1 bg-card-4 rounded-md px-2 py-1.5 flex justify-between items-center">
+                                        <span class="font-bold text-md"><i class="fa fa-gift mr-2"></i>Event</span>
+                                        <span class="text-sm cursor-pointer">More>></span>
+                                    </h2>
+                                    <div class="space-y-0 rounded-md bg-card-5 p-3">
+                                        <div class="info-item modal-trigger" data-modal="event-modal">
+                                            <a href="#" class="info-text">Laker vs Celtics Just Added!</a>
+                                            <span class="info-time">2025-8-15</span>
+                                        </div>
+                                        <div class="info-item modal-trigger" data-modal="event-modal">
+                                            <a href="#" class="info-text">🏏 India vs Pakistan: High-Stakes Clash!</a>
+                                            <span class="info-time">2025-8-20</span>
+                                        </div>
+                                        <div class="info-item modal-trigger" data-modal="event-modal">
+                                            <a href="#" class="info-text">New Match:Barceiona Vs Real Madridna Vs Real Madrid</a>
+                                            <span class="info-time">2025-8-21</span>
+                                        </div>
+                                        <div class="info-item modal-trigger" data-modal="event-modal">
+                                            <a href="#" class="info-text">Laker vs Celtics Just Added!</a>
+                                            <span class="info-time">2025-8-23</span>
+                                        </div>
+                                        <div class="info-item modal-trigger" data-modal="event-modal">
+                                            <a href="#" class="info-text">New Match:Barceiona Vs Real Madridna Vs Real Madrid</a>
+                                            <span class="info-time">2025-9-21</span>
+                                        </div>
+                                    </div>
+                                
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                        <div class="grid md:hidden grid-cols-3 gap-1 mb-2">
+                            <div class="p-3 btn-hollow rounded-md page-item" data-page="domestic">
+                                <div class="flex justify-center">
+                                    <img src="./static/images/main/domestic.png" alt="" class="w-2/3">
+                                </div>
+                                <div class="mt-2">Domestic</div>
+                            </div>
+                            <div class="p-3 btn-hollow rounded-md page-item" data-page="abroad">
+                                <div class="flex justify-center">
+                                    <img src="./static/images/main/abroad.png" alt="" class="w-2/3">
+                                </div>
+                                <div class="mt-2">Abroad</div>
+                            </div>
+                            <div class="p-3 btn-hollow rounded-md page-item" data-page="live">
+                                <div class="flex justify-center">
+                                    <img src="./static/images/main/live.png" alt="" class="w-2/3">
+                                </div>
+                                <div class="mt-2">Live</div>
+                            </div>
+                            <div class="p-3 btn-hollow rounded-md page-item" data-page="special">
+                                <div class="flex justify-center">
+                                    <img src="./static/images/main/special.png" alt="" class="w-2/3">
+                                </div>
+                                <div class="mt-2">Special</div>
+                            </div>
+                            <div class="p-3 btn-hollow rounded-md page-item" data-page="casino">
+                                <div class="flex justify-center">
+                                    <img src="./static/images/main/casino.png" alt="" class="w-2/3">
+                                </div>
+                                <div class="mt-2">Casino</div>
+                            </div>
+                            <div class="p-3 btn-hollow rounded-md page-item" data-page="slot">
+                                <div class="flex justify-center">
+                                    <img src="./static/images/main/slot.png" alt="" class="w-2/3">
+                                </div>
+                                <div class="mt-2">Slot</div>
+                            </div>
+                            <div class="p-3 btn-hollow rounded-md page-item" data-page="mini">
+                                <div class="flex justify-center">
+                                    <img src="./static/images/main/mini.png" alt="" class="w-2/3">
+                                </div>
+                                <div class="mt-2">Mini</div>
+                            </div>
+                            <div class="p-3 btn-hollow rounded-md page-item" data-page="result">
+                                <div class="flex justify-center">
+                                    <img src="./static/images/main/result.png" alt="" class="w-2/3">
+                                </div>
+                                <div class="mt-2">Result</div>
+                            </div>
+                            <div class="p-3 btn-hollow rounded-md page-item" data-page="history">
+                                <div class="flex justify-center">
+                                    <img src="./static/images/main/history.png" alt="" class="w-2/3">
+                                </div>
+                                <div class="mt-2">History</div>
+                            </div>
+                            <div class="p-3 btn-hollow rounded-md page-item" data-page="deposit">
+                                <div class="flex justify-center">
+                                    <img src="./static/images/main/deposit.png" alt="" class="w-2/3">
+                                </div>
+                                <div class="mt-2">Deposit</div>
+                            </div>
+                            <div class="p-3 btn-hollow rounded-md page-item" data-page="withdraw">
+                                <div class="flex justify-center">
+                                    <img src="./static/images/main/withdraw.png" alt="" class="w-2/3">
+                                </div>
+                                <div class="mt-2">Withdraw</div>
+                            </div>
+                            <div class="p-3 btn-hollow rounded-md page-item" data-page="point">
+                                <div class="flex justify-center">
+                                    <img src="./static/images/main/point.png" alt="" class="w-2/3">
+                                </div>
+                                <div class="mt-2">Point</div>
+                            </div>
+                            <div class="p-3 btn-hollow rounded-md page-item" data-page="notice">
+                                <div class="flex justify-center">
+                                    <img src="./static/images/main/notice.png" alt="" class="w-2/3">
+                                </div>
+                                <div class="mt-2">Notice</div>
+                            </div>
+                            <div class="p-3 btn-hollow rounded-md page-item" data-page="event">
+                                <div class="flex justify-center">
+                                    <img src="./static/images/main/event.png" alt="" class="w-2/3">
+                                </div>
+                                <div class="mt-2">Event</div>
+                            </div>
+                            <div class="p-3 btn-hollow rounded-md page-item" data-page="qna">
+                                <div class="flex justify-center">
+                                    <img src="./static/images/main/qna.png" alt="" class="w-2/3">
+                                </div>
+                                <div class="mt-2">Qna</div>
+                            </div>
+                            <div class="p-3 btn-hollow rounded-md page-item" data-page="letter">
+                                <div class="flex justify-center">
+                                    <img src="./static/images/main/letter.png" alt="" class="w-2/3">
+                                </div>
+                                <div class="mt-2">Letter</div>
+                            </div>
+                            <div class="p-3 btn-hollow rounded-md page-item" data-page="profile">
+                                <div class="flex justify-center">
+                                    <img src="./static/images/main/profile.png" alt="" class="w-2/3">
+                                </div>
+                                <div class="mt-2">Profile</div>
+                            </div>
+                            <div class="p-3 btn-hollow rounded-md">
+                                <div class="flex justify-center">
+                                    <img src="./static/images/main/partner.png" alt="" class="w-2/3">
+                                </div>
+                                <div class="mt-2">Partner</div>
+                            </div>
+                        </div>
+
+                        <!-- main -->
+                        <div class="hidden md:grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2">
+                            <div class="w-full hover:opacity-70 cursor-pointer page-item" data-page="domestic">
+                                <img src="./static/images/main/main-inplay.png" alt="">
+                            </div>
+                            <div class="w-full hover:opacity-70 cursor-pointer page-item" data-page="abroad">
+                                <img src="./static/images/main/main-sports.png" alt="">
+                            </div>
+                            <div class="w-full hover:opacity-70 cursor-pointer page-item" data-page="casino">
+                                <img src="./static/images/main/main-casino.png" alt="">
+                            </div>
+                            <div class="w-full hover:opacity-70 cursor-pointer page-item" data-page="slot">
+                                <img src="./static/images/main/main-slot.png" alt="">
+                            </div>
+                            <div class="w-full hover:opacity-70 cursor-pointer">
+                                <img src="./static/images/main/main-virtual.png" alt="">
+                            </div>
+                            <div class="w-full hover:opacity-70 cursor-pointer page-item" data-page="mini">
+                                <img src="./static/images/main/main-mini.png" alt="">
+                            </div>
+                        
+                        </div>
+                        <div class="mt-2">
+                            <img src="./static/images/main/footer.png" alt="" class="w-full">
+                        </div>
+                    </div>
+                    
+                </div>
+            </section>
+            
+            <!-- sidebar right - user message -->
+            <aside id="sidebar-right" class="sidebar-right sidebar-hide-right md:translate-x-0 md:static md:w-64 border-l border-gray-700">
+                <div class="bg-card-1 mb-1 rounded-md">
+                    <div class="flex justify-between items-center p-1 text-[13px] border-b border-gray-700">
+                        <span class="flex items-center">  
+                            <div class="btn-hollow py-0 px-2 text-[12px] rounded-full mr-1">Lv2</div>  <span class="text-[14px] font-semibold">Kridan</span>
+                        </span>
+                        <span class="cursor-pointer page-item" data-page="profile">
+                            <i class="fa fa-user mr-1"></i>My info
+                        </span>
+                    </div>
+                    <div class="p-1 border-b border-gray-700">
+                        <div class="flex justify-between items-center p-1 text-[13px] cursor-pointer">
+                            <span><i class="fa fa-credit-card mr-1"></i>Amounts<i class="fa fa-refresh ml-1"></i></span>
+                            <span>1,085,860</span>
+                        </div>
+                        <div class="flex justify-between items-center p-1 text-[13px] cursor-pointer">
+                            <span><i class="fa-brands fa-product-hunt mr-1"></i>Points</span>
+                            <span>0</span>
+                        </div>
+                        <div class="flex justify-between items-center p-1 text-[13px] cursor-pointer">
+                            <span><i class="fa fa-copyright mr-1"></i>Coins</span>
+                            <span>0</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-5 gap-0.5 p-1 text-[10px] text-gray-100">
+                        <div class="bg-black/50 py-1 text-center cursor-pointer rounded-lg page-item" data-page="deposit">
+                            <span class="w-full inline-block"><i class="fa fa-piggy-bank text-green-200 text-[12px]"></i></span> 
+                            <span>Deposit</span>
+                        </div>
+                        <div class="bg-black/50 py-1 text-center cursor-pointer rounded-lg page-item" data-page="withdraw">
+                            <span class="w-full inline-block"><i class="fa fa-money-bill-wave text-red-300 text-[12px]"></i></span> 
+                            <span>Withdraw</span>
+                        </div>
+                        <div class="bg-black/50 py-1 text-center cursor-pointer rounded-lg page-item" data-page="point">
+                            <span class="w-full inline-block"><i class="fa-brands fa-product-hunt text-blue-300 text-[12px]"></i></span> 
+                            <span>Points</span>
+                        </div>
+                        <div class="bg-black/50 py-1 text-center cursor-pointer rounded-lg page-item" data-page="point">
+                            <span class="w-full inline-block"><i class="fa fa-copyright text-yellow-200 text-[12px]"></i></span> 
+                            <span>Coins</span>
+                        </div>
+                        <div class="bg-black/50 py-1 text-center cursor-pointer rounded-lg">
+                            <span class="w-full inline-block"><i class="fa fa-right-from-bracket text-red-400 text-[12px]"></i></span> 
+                            <span>Logout</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-card-1 rounded-md">
+                    <div class="flex justify-between items-center p-1">
+                        <span class="font-bold">BET SLIP</span><span class="text-xs cursor-pointer"><i class="fa fa-trash mr-1"></i>DELETE</span>
+                    </div>
+                    <div class="p-1 bg-black/80 min-h-[60px]">
+                        <!-- <div class="w-full text-center p-4 text-gray-400 text-[13px]">
+                            No selected betting records.
+                        </div> -->
+                        <div class="w-full text-[13px]  border border-purple-500 rounded-md mb-1">
+                            <div class="flex justify-between items-center px-2 py-0.5 bg-card-4">
+                                <span class="font-bold">Team A VS Team B </span>
+                                <span class="cursor-pointer"><i class="fa fa-remove"></i> </span>
+                            </div>
+                            <div class="flex justify-between items-center p-2">
+                                <span>Team A</span><span>2.02</span>
+                            </div>
+                        </div>
+                        <div class="w-full text-[13px]  border border-purple-500 rounded-md mb-1">
+                            <div class="flex justify-between items-center px-2 py-0.5 bg-card-4">
+                                <span class="font-bold">Team C VS Team D </span>
+                                <span class="cursor-pointer"><i class="fa fa-remove"></i> </span>
+                            </div>
+                            <div class="flex justify-between items-center p-2">
+                                <span>Team D</span><span>1.68</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center mt-1 text-[13px] p-1">
+                        <div class="flex items-center mr-1">
+                            <span class="font-bold">AMOUNT</span> <i class="fa fa-refresh ml-1 cursor-pointer"></i>
+                        </div>
+                        <input type="text" placeholder="0" class="px-2 py-1 rounded-l-sm bg-black text-white border border-gray-700 w-full">
+                    </div>
+                    <div class="grid grid-cols-6 gap-0.5 text-center text-[12px] font-semibold px-1">
+                        <div class="p-1 bg-card-2 hover:bg-purple-600 cursor-pointer">5K</div>
+                        <div class="p-1 bg-card-2 hover:bg-purple-600 cursor-pointer">10K</div>
+                        <div class="p-1 bg-card-2 hover:bg-purple-600 cursor-pointer">50K</div>
+                        <div class="p-1 bg-card-2 hover:bg-purple-600 cursor-pointer">100K</div>
+                        <div class="p-1 bg-card-2 hover:bg-purple-600 cursor-pointer">500K</div>
+                        <div class="p-1 bg-card-2 hover:bg-purple-600 cursor-pointer">max</div>
+                    </div>
+                    <div class="grid grid-cols-2 p-1">
+                        <div class="btn-hollow text-md font-bold">Refresh</div>
+                        <div class="btn-solid text-md font-bold">Bet</div>
+                    </div>
+                    <div class="bg-card-1 p-1">
+                        
+                        <div class="text-[12px] rounded-lg">
+                            <div class="flex justify-between items-center p-1.5 bg-black/40 border-b border-gray-700" >
+                                <span>Expected Winning Odds</span>
+                                <span>0</span>
+                            </div>
+                            <div class="flex justify-between items-center p-1.5 bg-black/40 border-b border-gray-700" >
+                                <span>Expected Winning Amount</span>
+                                <span>1</span>
+                            </div>
+                           <div class="flex justify-between items-center p-1.5 bg-black/40 border-b border-gray-700" >
+                                <span>Single Bet Max Betting Amount</span>
+                                <span>5,000,000</span>
+                            </div>
+                            <div class="flex justify-between items-center p-1.5 bg-black/40 border-b border-gray-700" >
+                                <span>Single Bet Max Winning Amount</span>
+                                <span>10,000,000</span>
+                            </div>
+                            <div class="flex justify-between items-center p-1.5 bg-black/40 border-b border-gray-700" >
+                                <span>Multi Bet Max Betting Amount</span>
+                                <span>3,000,000</span>
+                            </div>
+                            <div class="flex justify-between items-center p-1.5 bg-black/40 border-b border-gray-700" >
+                                <span>Multi Bet Max Winning Amount</span>
+                                <span>10,000,000</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-1">
+                    <div class="w-full mb-1 hover:opacity-80 cursor-pointer">
+                        <img src="./static/images/main/link-01.png" alt="" class="w-full">
+                    </div>
+                    <div class="w-full mb-1 hover:opacity-80 cursor-pointer">
+                        <img src="./static/images/main/link-02.png" alt="" class="w-full">
+                    </div>
+                    <div class="w-full mb-1 hover:opacity-80 cursor-pointer">
+                        <img src="./static/images/main/link-03.png" alt="" class="w-full">
+                    </div>
+                    
+                </div> 
+            </aside>
+        </div>
+        
+        
+    </main>
+
+<!-- Login Modal -->
+
+<div id="login-modal" class="fixed inset-0 bg-black/10 backdrop-blur-sm z-50 hidden items-center justify-center p-4 modal-overlay text-white">
+    <div class="bg-gray-900/95 rounded-lg shadow-xl w-full max-w-md transform transition-all modal-container border-type-1">
+        <div class="px-6 py-4 border-b border-purple-500/50 flex justify-between items-center">
+            <img src="./static/images/main/logo.png" alt="" class="w-32">
+            <button class="hover:text-purple-500 modal-close">
+            <i class="fa fa-times text-xl"></i>
+            </button>
+        </div>
+      
+        <div class="px-6 py-6 modal-body">
+            <div class="mb-4">
+                <label class="block text-gray-300 mb-2">UserID</label>
+                <input type="text"  class="px-4 py-2 bg-black border-type-1 rounded-md  w-full" >
+            </div>
+            <div class="mb-6">
+                <label class="block text-gray-300 mb-2">Password</label>
+                <input type="text"  class="px-4 py-2 bg-black border-type-1 rounded-md  w-full" >
+            </div>
+            <div class="mx-auto px-4 flex items-center justify-center gap-1 mt-4">
+                <button type="submit" class="btn-hollow rounded-full">Login</button>
+                <button type="" class="btn-hollow rounded-full modal-trigger" data-modal="register-modal">Register</button>
+            </div>
+        </div>
+      
+    </div>
+</div>
+
+<!-- register Modal -->
+
+<div id="register-modal" class="fixed inset-0 bg-black/10 backdrop-blur-sm z-50 hidden items-center justify-center p-4 modal-overlay text-white">
+    <div class="bg-gray-900/95 rounded-lg shadow-xl w-full max-w-4xl transform transition-all modal-container border-type-1">
+        <div class="px-6 py-4 border-b border-purple-500/50 flex justify-between items-center">
+            <img src="./static/images/main/logo.png" alt="" class="w-32">
+            <button class="hover:text-purple-500 modal-close">
+            <i class="fa fa-times text-xl"></i>
+            </button>
+        </div>
+        <div class="p-6 max-h-[calc(90vh-120px)] overflow-y-auto">
+            <div class="modal-tab-content grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div>
+                    <div class="mb-2">
+                        <label class="block text-gray-300 mb-2">UserID</label>
+                        <input type="text"  class="px-4 py-2 bg-black border-type-1 rounded-md  w-[calc(100%-90px)]" >
+                        <button type="" class="btn-hollow w-[80px]">Check</button>
+                    </div>
+                    <div class="mb-2">
+                        <label class="block text-gray-300 mb-2">Nickname</label>
+                        <input type="text"  class="px-4 py-2 bg-black border-type-1 rounded-md  w-[calc(100%-90px)]" >
+                        <button type="" class="btn-hollow w-[80px]">Check</button>
+                    </div>
+                    <div class="mb-2">
+                        <label class="block text-gray-300 mb-2">Password</label>
+                        <input type="password"  class="px-4 py-2 bg-black border-type-1 rounded-md  w-full" >
+                    </div>
+                    <div class="mb-2">
+                        <label class="block text-gray-300 mb-2">Password2</label>
+                        <input type="password"  class="px-4 py-2 bg-black border-type-1 rounded-md  w-full" >
+                    </div>
+                    <div class="mb-2">
+                        <label class="block text-gray-300 mb-2">Saving Bank</label>
+                        <select class="max-width-full px-4 py-2 bg-black border-type-1 rounded-md  w-[100px]">
+                                <option>SB</option>
+                                <option selected>CK</option>
+                                <option>CN</option>
+                            </select>
+                        <input type="text"  class="px-4 py-2 bg-black border-type-1 rounded-md  w-[calc(100%-110px)]" >
+                    </div>
+                    <div class="mb-2">
+                        <label class="block text-gray-300 mb-2">Holder Name</label>
+                        <input type="text"  class="px-4 py-2 bg-black border-type-1 rounded-md  w-full" >
+                    </div>
+                </div>
+                 <div>
+                    <div class="mb-2">
+                        <label class="block text-gray-300 mb-2">Phone</label>
+                        <input type="text"  class="px-4 py-2 bg-black border-type-1 rounded-md  w-[calc(100%-110px)]" >
+                        <button type="" class="btn-hollow w-[100px]">SendSMS</button>
+                    </div>
+                    <div class="mb-2">
+                        <label class="block text-gray-300 mb-2">Birthday</label>
+                        <input type="date"  class="px-4 py-2 bg-black border-type-1 rounded-md  w-full" >
+                    </div>
+                    <div class="mb-2">
+                        <label class="block text-gray-300 mb-2">Security Pwd</label>
+                        <input type="text"  class="px-4 py-2 bg-black border-type-1 rounded-md  w-full" >
+                    </div>
+                    <div class="mb-2">
+                        <label class="block text-gray-300 mb-2">Referral</label>
+                        <input type="text"  class="px-4 py-2 bg-black border-type-1 rounded-md  w-full" >
+                    </div>
+                    <div class="mb-2">
+                        <label class="block text-gray-300 mb-2">Favourite items</label>
+                        <div class="mt-2 h-[40px] ">
+                            <span class="mr-10">
+                                <input type="checkbox" class="form-checkbox h-5 w-5 text-primary bg-gray-700 border-gray-600">
+                                <span class="ml-2 text-gray-300">Casino</span>
+                            </span>
+                              <span class="mr-10">
+                                <input type="checkbox" class="form-checkbox h-5 w-5 text-primary bg-gray-700 border-gray-600">
+                                <span class="ml-2 text-gray-300">Slot</span>
+                            </span>  
+                             <span class="mr-10">
+                                <input type="checkbox" class="form-checkbox h-5 w-5 text-primary bg-gray-700 border-gray-600">
+                                <span class="ml-2 text-gray-300">Mini</span>
+                            </span> 
+                        </div>
+                        
+                    </div>
+                    <div class="mb-2">
+                        <label class="block text-gray-300 mb-2">USDT Address</label>
+                        <input type="text"  class="px-4 py-2 bg-black border-type-1 rounded-md  w-full" >
+                    </div>
+                    
+                </div> 
+                  
+            </div>
+            <div class="my-4">
+                <label class="flex items-center">
+                    <input type="checkbox" class="form-checkbox h-5 w-5 text-primary bg-gray-700 border-gray-600">
+                    <span class="ml-2 text-gray-300">I have read the <a>agreement</a></span>
+                </label>
+            </div>
+            <div class="mx-auto px-4 flex items-center justify-center gap-1 mt-4">
+                <button type="submit" class="btn-hollow rounded-full modal-trigger" data-modal="login-modal">Login</button>
+                <button type="" class="btn-hollow rounded-full">Register</button>
+            </div>
+        </div>
+        
+      
+    </div>
+</div>
+
+<!-- consult Modal -->
+
+<div id="consult-modal" class="fixed inset-0 bg-black/10 backdrop-blur-sm z-50 hidden items-center justify-center p-4 modal-overlay text-white">
+    <div class="bg-gray-900/95 rounded-lg shadow-xl w-full max-w-md transform transition-all modal-container border-type-1">
+        <div class="px-6 py-4 border-b border-purple-500/50 flex justify-between items-center">
+            <img src="./static/images/main/logo.png" alt="" class="w-32">
+            <button class="hover:text-purple-500 modal-close">
+            <i class="fa fa-times text-xl"></i>
+            </button>
+        </div>
+      
+        <div class="px-6 py-6 modal-body">
+            <div class="mb-4">
+                <label class="block text-gray-300 mb-2">Question</label>
+                <input type="text"  class="px-4 py-2 bg-black border-type-1 rounded-md  w-full" >
+            </div>
+            <div class="mb-4">
+                <label class="block text-gray-300 mb-2">Contact</label>
+                <input type="text"  class="px-4 py-2 bg-black border-type-1 rounded-md  w-full" >
+            </div>
+            <div class="mb-6">
+                <label class="block text-gray-300 mb-2">Content</label>
+                <textarea type="text"  class="px-4 py-2 bg-black border-type-1 rounded-md  w-full" ></textarea>
+            </div>
+            <div class="mx-auto px-4 flex items-center justify-center gap-1 mt-4">
+                <button type="submit" class="btn-hollow rounded-full">Send</button>
+            </div>
+        </div>
+      
+    </div>
+</div>
+
+<!-- notice Modal -->
+
+<div id="notice-modal" class="fixed inset-0 bg-black/10 backdrop-blur-sm z-50 hidden items-center justify-center p-4 modal-overlay text-white">
+    <div class="bg-gray-900/95 rounded-lg shadow-xl w-full max-w-xl transform transition-all modal-container border-type-1">
+        <div class="px-6 py-4 border-b border-purple-500/50 flex justify-between items-center">
+            <img src="./static/images/main/logo.png" alt="" class="w-32">
+            <button class="hover:text-purple-500 modal-close">
+            <i class="fa fa-times text-xl"></i>
+            </button>
+        </div>
+      
+        <div class="px-6 py-6 modal-body">
+            
+            <h2 class="text-xl mb-2">Welcome to ToTo Club</h2>
+            <p>Welcome to ToTo Club,</p>
+            <p> we are glad to have you here.</p>
+            <p> We will always provide you with the best service possible.</p>
+            <p> If you have any questions,</p>
+            <p> please feel free to contact us.</p>
+        </div>
+      
+    </div>
+</div>
+<!-- event Modal -->
+
+<div id="event-modal" class="fixed inset-0 bg-black/10 backdrop-blur-sm z-50 hidden items-center justify-center p-4 modal-overlay text-white">
+    <div class="bg-gray-900/95 rounded-lg shadow-xl w-full max-w-xl transform transition-all modal-container border-type-1">
+        <div class="px-6 py-4 border-b border-purple-500/50 flex justify-between items-center">
+            <img src="./static/images/main/logo.png" alt="" class="w-32">
+            <button class="hover:text-purple-500 modal-close">
+            <i class="fa fa-times text-xl"></i>
+            </button>
+        </div>
+      
+        <div class="px-6 py-6 modal-body">
+           <h2 class="text-xl mb-2">Event Title</h2>
+            <p>Event Date: 2025-12-31</p>
+            <p>Recharge at 20% off</p>
+            <p>Recharge at 20% off</p>
+            <p>Recharge at 20% off</p>
+            <p>Recharge at 20% off</p>
+            <p>Recharge at 20% off</p>
+
+        </div>
+      
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+<!-- JavaScript -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // open modal
+    document.querySelectorAll('.modal-trigger').forEach(trigger => {
+        trigger.addEventListener('click', () => {
+            const modalId = trigger.getAttribute('data-modal');
+            const targetModal = document.getElementById(modalId);
+            
+            if (targetModal) {
+            // close all open modal
+            document.querySelectorAll('.modal-overlay').forEach(modal => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            });
+            
+            //open new moddal
+            targetModal.classList.remove('hidden');
+            targetModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            }
+        });
+     });
+      
+        // close modal
+    document.querySelectorAll('.modal-close, .modal-overlay').forEach(el => {
+        el.addEventListener('click', (e) => {
+            if (el.classList.contains('modal-overlay') || el.classList.contains('modal-close')) {
+                const modal = el.closest('.modal-overlay');
+                if (modal) {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                    document.body.style.overflow = '';
+                }
+            }
+        });
+    });
+      
+    document.querySelectorAll('.modal-container').forEach(container => {
+        container.addEventListener('click', (e) => {
+          e.stopPropagation();
+        });
+    });
+            
+            
+            
+            
+            
+            
+            
+            
+            
+    // carousel  slide      
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.carousel-slide');
+    const slideCount = slides.length;
+    const slidesContainer = document.querySelector('.carousel-slides');
+    const indicators = document.querySelectorAll('.carousel-indicator');
+    const prevBtn = document.getElementById('carousel-prev');
+    const nextBtn = document.getElementById('carousel-next');
+    let slideInterval;
+    
+    // init
+    function initCarousel() {
+        showSlide(currentSlide);
+        startSlideInterval();
+        
+        // resize
+        window.addEventListener('resize', () => {
+            updateSlidePosition();
+        });
+    }
+    function showSlide(index) {
+        if (index < 0) {
+            currentSlide = slideCount - 1;
+        } else if (index >= slideCount) {
+            currentSlide = 0;
+        } else {
+            currentSlide = index;
+        }
+        
+        updateSlidePosition();
+        updateIndicators();
+    }
+    function updateSlidePosition() {
+        const slideWidth = slides[0].offsetWidth;
+        slidesContainer.style.transform = `translateX(-${currentSlide * slideWidth}px)`;
+    }
+    function updateIndicators() {
+        indicators.forEach((indicator, index) => {
+            if (index === currentSlide) {
+                indicator.classList.add('active');
+            } else {
+                indicator.classList.remove('active');
+            }
+        });
+    }
+    function startSlideInterval() {
+        slideInterval = setInterval(() => {
+            showSlide(currentSlide + 1);
+        }, 5000); // 5s
+    }
+    
+    function stopSlideInterval() {
+        clearInterval(slideInterval);
+    }
+    
+    prevBtn.addEventListener('click', () => {
+        stopSlideInterval();
+        showSlide(currentSlide - 1);
+        startSlideInterval();
+    });
+    
+    nextBtn.addEventListener('click', () => {
+        stopSlideInterval();
+        showSlide(currentSlide + 1);
+        startSlideInterval();
+    });
+    
+    indicators.forEach(indicator => {
+        indicator.addEventListener('click', () => {
+            stopSlideInterval();
+            showSlide(parseInt(indicator.dataset.index));
+            startSlideInterval();
+        });
+    });
+    
+    const carouselContainer = document.querySelector('.carousel-container');
+    carouselContainer.addEventListener('mouseenter', stopSlideInterval);
+    carouselContainer.addEventListener('mouseleave', startSlideInterval);
+            
+    //  carousel end      
+           
+           
+    //   time
+    function updateTime() {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        const seconds = String(now.getSeconds()).padStart(2, '0');
+        
+        const timeString = `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+        document.getElementById('current-time').textContent = timeString;
+    }           
+    updateTime();
+    setInterval(updateTime, 1000);
+           
+           
+           
+           
+           
+           
+            
+    // sidebar left game list
+    const categoryItems = document.querySelectorAll('.sport-category-item');
+    categoryItems.forEach(item => {
+        item.addEventListener('click', function() {
+            const subcategories = this.nextElementSibling;
+            if (subcategories && subcategories.classList.contains('ul-country')) {
+                subcategories.classList.toggle('hidden');
+                
+            }
+        });
+    });
+    
+    // subcategory
+    const subcategoryItems = document.querySelectorAll('.country-item');
+    subcategoryItems.forEach(item => {
+        item.addEventListener('click', function() {
+            const games = this.nextElementSibling;
+            if (games && games.classList.contains('ul-champions')) {
+                games.classList.toggle('hidden');
+            }
+        });
+    });
+      
+
+    
+    // LIST ADD ACTIVE
+    const gameCategoryItems = document.querySelectorAll('.game-category-item');
+    gameCategoryItems.forEach(item => {
+        item.addEventListener('click', function() {
+            gameCategoryItems.forEach(i => i.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+    const sportCategoryItems = document.querySelectorAll('.sport-category-item');
+    sportCategoryItems.forEach(item => {
+        item.addEventListener('click', function() {
+            sportCategoryItems.forEach(i => i.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+
+
+    // sidebar toggle
+    const sidebarLeft = document.getElementById('sidebar-left');
+    const sidebarRight = document.getElementById('sidebar-right');
+    const toggleLeft = document.getElementById('side-toggle-left');
+    const toggleRight = document.getElementById('side-toggle-right');
+    const toggleRight2 = document.getElementById('side-toggle-right2');
+    const sidebarOverlay = document.getElementById('sidebar-overlay');
+    
+    // close all
+    function closeAllSidebars() {
+        sidebarLeft.classList.add('sidebar-hide-left');
+        sidebarRight.classList.add('sidebar-hide-right');
+        sidebarOverlay.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+    }
+
+    // click overlay close all
+    sidebarOverlay.addEventListener('click', closeAllSidebars);
+    
+    toggleLeft.addEventListener('click', function() {
+        const isHidden = sidebarLeft.classList.contains('sidebar-hide-left');
+        closeAllSidebars();
+        if (isHidden) {
+            sidebarLeft.classList.remove('sidebar-hide-left');
+            sidebarOverlay.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+    });
+    
+    toggleRight.addEventListener('click', function() {
+        const isHidden = sidebarRight.classList.contains('sidebar-hide-right');
+        closeAllSidebars();
+        if (isHidden) {
+            sidebarRight.classList.remove('sidebar-hide-right');
+            sidebarOverlay.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+    });
+
+    // mobile cart
+        toggleRight2.addEventListener('click', function() {
+        const isHidden = sidebarRight.classList.contains('sidebar-hide-right');
+        closeAllSidebars();
+        if (isHidden) {
+            sidebarRight.classList.remove('sidebar-hide-right');
+            sidebarOverlay.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+    });
+
+    //1400px
+        const pcSiderbarLeftBtn = document.querySelector('.pc-siderbar-left-btn');
+        const pcSiderbarLeftBtnImg = pcSiderbarLeftBtn.querySelector('img');
+        pcSiderbarLeftBtn.addEventListener('click', function() {
+        sidebarLeft.classList.toggle('abc');
+        const currentTransform = pcSiderbarLeftBtnImg.style.transform;
+        if (currentTransform === 'rotate(180deg)') {
+            pcSiderbarLeftBtnImg.style.transform = 'rotate(0deg)';
+        } else {
+            pcSiderbarLeftBtnImg.style.transform = 'rotate(180deg)';
+        }
+        });
+
+    // resize
+    window.addEventListener('resize', function() {
+        if (window.innerWidth >= 768) {
+            // ensure sidebar is displayed. PC
+            sidebarLeft.classList.remove('sidebar-hide-left');
+            sidebarRight.classList.remove('sidebar-hide-right');
+            sidebarOverlay.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+            toggleLeft.classList.add('hidden');
+            toggleRight.classList.add('hidden');
+        } else {
+            closeAllSidebars();
+            toggleLeft.classList.remove('hidden');
+            toggleRight.classList.remove('hidden');
+        }
+    });
+    
+    // init sidebar
+    if (window.innerWidth < 768) {
+        sidebarLeft.classList.add('sidebar-hide-left');
+        sidebarRight.classList.add('sidebar-hide-right');
+        toggleLeft.classList.remove('hidden');
+        toggleRight.classList.remove('hidden');
+    }
+        
+    
+
+
+
+    // open iframe
+    const pageItems = document.querySelectorAll('.page-item');
+    const contentContainer = document.getElementById('content-container');
+    const mainContent = document.querySelector('.main-content');
+    
+
+    // init layout
+    adjustLayout();
+    
+    // Layout
+    function adjustLayout() {
+        const headerHeight = document.querySelector('header').offsetHeight;
+        const navHeight = document.querySelector('nav').offsetHeight;
+        const windowHeight = window.innerHeight;
+        const isDesktop = window.innerWidth >= 768;
+        
+        // setting height
+        if (isDesktop) {
+            const contentHeight = windowHeight - headerHeight - navHeight - 32; // 32 is padding
+            contentContainer.style.minHeight = `${contentHeight}px`;
+            contentContainer.style.height = `${contentHeight}px`;
+        } else {
+            contentContainer.style.minHeight = 'auto';
+            contentContainer.style.height = 'auto';
+        }
+    }
+   
+            
+    // resize
+    window.addEventListener('resize', adjustLayout);
+            
+   
+    // 100vh-8rem/7rem
+    function setIframeHeight(iframe) {
+        if (!iframe) return;
+        try {
+            // rem->px
+            const rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+            const isDesktop = window.innerWidth >= 768;
+            const subtractRem = isDesktop ? 8 : 7; // 768+ - 8rem，<768 - 7rem
+            const subtractPx = subtractRem * rootFontSize;
+
+            const targetHeight = Math.max(window.innerHeight - subtractPx, 0);
+
+            iframe.style.height = `${targetHeight}px`;
+            iframe.style.minHeight = `${targetHeight}px`;
+            iframe.style.overflowY = 'auto';
+        } catch (e) {
+            console.error('setting iframe height error:', e.message);
+            try {
+                const rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+                const fallback = Math.max(window.innerHeight - 8 * rootFontSize, 300);
+                iframe.style.height = `${fallback}px`;
+                iframe.style.minHeight = `${fallback}px`;
+                iframe.style.overflowY = 'auto';
+            } catch (_) { /* ignore */ }
+        }
+    }
+
+    // resize iframe height
+    window.addEventListener('resize', function() {
+        document.querySelectorAll('#content-container iframe').forEach(ifr => {
+            try { setIframeHeight(ifr); } catch (e) { /* ignore */ }
+        });
+    });
+            
+    pageItems.forEach(item => {
+        item.addEventListener('click', function() {
+            const pageId = this.getAttribute('data-page');
+            
+            // mobile click close sidebar
+            if (window.innerWidth < 768) {
+                sidebarLeft.classList.add('sidebar-hide-left');
+                sidebarRight.classList.add('sidebar-hide-right');
+                sidebarOverlay.classList.add('hidden');
+            }
+            
+            // create iframe container
+            const iframeContainer = document.createElement('div');
+            iframeContainer.className = 'w-full flex flex-col';
+            
+            // create iframe 
+            const iframe = document.createElement('iframe');
+            iframe.src = `iframes/${pageId}.html`;
+            iframe.className = 'w-full border-0';
+            iframe.title = 'page';
+            
+            // Add the iframe to the container
+            iframeContainer.appendChild(iframe);
+            
+            // Clear the content container and add an iframe container
+            contentContainer.innerHTML = '';
+            contentContainer.appendChild(iframeContainer);
+
+            // Apply the height immediately, and it will be adjusted precisely when onload (there will also be a reasonable height for cross-domain iframes)
+            try { setIframeHeight(iframe); } catch (e) { /* ignore */ }
+            
+            // Get the main content area element
+            const mainContent = document.querySelector('.main-content');
+            
+            mainContent.scrollTop = 0;
+            
+            // onload  height
+            iframe.onload = () => {
+                setIframeHeight(iframe);
+                setTimeout(() => {
+                    mainContent.scrollTop = 0;
+                }, 0);
+            }
+        });
+    });
+            
+    initCarousel();
+ });
+</script>
+</body>
+</html>

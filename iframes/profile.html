@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToTo Club</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../static/css/page.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0F172A',
+                        secondary: '#221e3b',
+                        accent: '#3B82F6',
+                        'accent-light': '#ffff00',
+                        'accent-dark': '#ffff00',
+                        light: '#F8FAFC'
+                    }
+                }
+            }
+        }
+    </script>
+
+</head>
+<body class="bg-black px-1 md:px-0">
+   <div class="bg-card-1 text-white" >
+        <h4 class="text-lg font-semibold p-3">Profile</h4>
+        <div class="bg-black/60 p-1 lg:p-4 mt-4  text-white font-bold">
+            <div class="p-3 border-b border-gray-600/50">
+                <label class="inline-block max-w-[80px]">
+                    <img src="../static/images/level/lv12.png" alt="" class="w-100">
+                </label>
+                <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                <div class="h-full bg-yellow-500 rounded-full w-3/4"></div>
+                </div>
+            </div>
+            <div class="p-3 border-b border-gray-600/50">
+                <label class="inline-block min-w-[150px] mb-2">ID:</label>
+                <input type="text"  class="px-4 py-2 bg-black border-type-1 rounded-md " placeholder="2546" disabled>
+            </div>
+            <div class="p-3 border-b border-gray-600/50">
+                <label class="inline-block min-w-[150px] mb-2">Nickname:</label>
+                <input type="text"  class="px-4 py-2 bg-black border-type-1 rounded-md " placeholder="Jack Son" disabled>
+            </div>
+            <div class="p-3 border-b border-gray-600/50">
+                <label class="inline-block min-w-[150px] mb-2">Bank:</label>
+                <select class="max-width-full px-4 py-2 bg-black border-type-1 rounded-md ">
+                    <option>SB</option>
+                    <option selected>CK</option>
+                    <option>CN</option>
+                </select>
+            </div>
+            <div class="p-3 border-b border-gray-600/50">
+                <label class="inline-block min-w-[150px] mb-2">Holder Name:</label>
+                <input type="text"  class="px-4 py-2 bg-black border-type-1 rounded-md " placeholder="Jack Son" disabled>
+            </div>
+            <div class="p-3 border-b border-gray-600/50">
+                <label class="inline-block min-w-[150px] mb-2">Account Number:</label>
+                <input type="text"  class="px-4 py-2 bg-black border-type-1 rounded-md " placeholder="200 500 785 1254" disabled>
+            </div>
+            <div class="p-3 border-b border-gray-600/50">
+                <label class="inline-block min-w-[150px] mb-2">Phone:</label>
+                <input type="text"  class="px-4 py-2 bg-black border-type-1 rounded-md " placeholder="784 48765" disabled>
+            </div>
+            <div class="p-3 border-b border-gray-600/50">
+                <label class="inline-block min-w-[150px] mb-2">Current password:</label>
+                <input type="password"  class="px-4 py-2 bg-black border-type-1 rounded-md " >
+            </div>
+            <div class="p-3 border-b border-gray-600/50">
+                <label class="inline-block min-w-[150px] mb-2">New password:</label>
+                <input type="password"  class="px-4 py-2 bg-black border-type-1 rounded-md " >
+            </div>
+            <div class="p-3 border-b border-gray-600/50">
+                <label class="inline-block min-w-[150px] mb-2">Password2:</label>
+                <input type="password"  class="px-4 py-2 bg-black border-type-1 rounded-md " >
+            </div>
+        </div>
+        <div class="mx-auto px-4 flex items-center justify-center gap-1 mt-4 pb-3">
+                <button type="submit" class="btn-hollow">Submit</button>
+                <button type="" class="btn-hollow">Reset</button>
+        </div>
+        
+    </div>
+</body>
+</html>

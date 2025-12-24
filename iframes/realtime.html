@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToTo Club</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../static/css/page.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0F172A',
+                        secondary: '#221e3b',
+                        accent: '#3B82F6',
+                        'accent-light': '#ffff00',
+                        'accent-dark': '#ffff00',
+                        light: '#F8FAFC'
+                    }
+                }
+            }
+        }
+    </script>
+
+</head>
+<body class="bg-black text-white min-h-screen">
+  <div class="min-h-screen flex flex-col sport-page">
+    <!-- sport type -->
+
+    <div class="sport-type flex items-center gap-1 p-1 text-sm text-center overflow-x-auto">
+        
+        <div class="btn-gray active">
+            <span class="flex justify-center"><img src="../static/images/sports/sports-all.png" alt="" class="h-5"></span>
+            <span>All</span>
+            <span class="s-num">165</span>
+        </div>
+        <div class="btn-gray">
+            <span class="flex justify-center"><img src="../static/images/sports/football.png" alt="" class="h-5"></span>
+            <span>Football</span>
+            <span class="s-num">45</span>
+        </div>
+        <div class="btn-gray">
+            <span class="flex justify-center"><img src="../static/images/sports/tennis.png" alt="" class="h-5"></span>
+            <span>Tennis</span>
+            <span class="s-num">10</span>
+        </div>
+        <div class="btn-gray">
+            <span class="flex justify-center"><img src="../static/images/sports/basketball.png" alt="" class="h-5"></span>
+            <span>Basketball</span>
+            <span class="s-num">2</span>
+        </div>
+        <div class="btn-gray">
+            <span class="flex justify-center"><img src="../static/images/sports/volleyball.png" alt="" class="h-5"></span>
+            <span>Volleyball</span>
+            <span class="s-num">0</span>
+        </div>
+        <div class="btn-gray">
+            <span class="flex justify-center"><img src="../static/images/sports/ice.png" alt="" class="h-5"></span>
+            <span>Hockey</span>
+            <span class="s-num">11</span>
+        </div>
+        <div class="btn-gray">
+            <span class="flex justify-center"><img src="../static/images/sports/esports.png" alt="" class="h-5"></span>
+            <span>Esports</span>
+            <span class="s-num">29</span>
+        </div>
+        <div class="btn-gray">
+            <span class="flex justify-center"><img src="../static/images/sports/soccer.png" alt="" class="h-5"></span>
+            <span>Soccer</span>
+            <span class="s-num">0</span>
+        </div>
+        <div class="btn-gray">
+            <span class="flex justify-center"><img src="../static/images/sports/boxing.png" alt="" class="h-5"></span>
+            <span>Boxing</span>
+            <span class="s-num">0</span>
+        </div>
+       
+        
+    </div>
+    <main class="flex-1 flex overflow-hidden">
+      
+      <!--  -->
+      <div class="w-full  overflow-y-auto  md:h-[calc(100vh-3.5rem)]">
+          <div class="flex m-5  text-2xl font-bold">
+                There are no matches currently
+          </div>
+         
+        
+      </div>
+      
+    </main>
+    
+
+  </div>
+  
+
+</body>
+</html>

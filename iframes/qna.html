@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToTo Club</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../static/css/page.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0F172A',
+                        secondary: '#221e3b',
+                        accent: '#3B82F6',
+                        'accent-light': '#ffff00',
+                        'accent-dark': '#ffff00',
+                        light: '#F8FAFC'
+                    }
+                }
+            }
+        }
+    </script>
+
+</head>
+<body class="bg-black px-1 md:px-0">
+   <div class="bg-card-1 text-white" >
+        <h4 class="text-lg font-semibold p-3">Qna</h4>
+        <div class="overflow-x-auto mb-4">
+                        <table class="page-table min-w-full bg-black/40 mt-2">
+                            <thead>
+                                <tr>
+                                    <th>Number</th>
+                                    <th>Title</th>
+                                    <th>Date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td class="get-qna cursor-pointer">How to recharge</td>
+                                    <td>2025-8-3 21:42:40</td>
+                                    <td>
+                                        <button class="delete-btn">
+                                            <i class="fa fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td class="get-qna cursor-pointer">How to recharge</td>
+                                    <td>2025-8-3 21:42:40</td>
+                                    <td>
+                                        <button class="delete-btn">
+                                            <i class="fa fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td class="get-qna cursor-pointer">How to recharge</td>
+                                    <td>2025-8-3 21:42:40</td>
+                                    <td>
+                                        <button class="delete-btn">
+                                            <i class="fa fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="bg-black/60 p-1 lg:p-4 mt-4  text-white font-bold">
+                        <div class="p-3 ">
+                            <label class="inline-block min-w-[150px] mb-2">Title:</label>
+                            <input type="text"  class="px-4 py-2 bg-black border-type-1 rounded-md w-full" >
+                        </div>
+                        <div class="p-3">
+                            <label class="inline-block min-w-[150px] mb-2">Description:</label>
+                            <textarea rows="4" class="w-full px-4 py-2 bg-black border-type-1 rounded-md"></textarea>
+                        </div>
+                    </div>
+                    <div class="mx-auto px-4 flex items-center justify-center gap-1 mt-4 pb-3">
+                            <button type="submit" class="btn-hollow">Submit</button>
+                    </div>
+        
+    </div>
+
+    <script>
+        document.querySelectorAll('.get-qna').forEach(button => {
+            button.addEventListener('click', function() {
+                // Find the nearest tr element
+                const currentTr = this.closest('tr');
+                
+                // check
+                const nextRow = currentTr.nextElementSibling;
+                if (nextRow && nextRow.classList.contains('qna-view')) {
+                nextRow.remove();
+                return;
+                }
+                
+                // new tr
+                const newRow = document.createElement('tr');
+                newRow.className = 'qna-view';
+                newRow.innerHTML = `
+                <td colspan="4" class="bg-gray-800/40">
+                    <div class="p-4 border-type-1">
+                        Answer : You can click the deposit button to recharge.<br>Thank you
+                    </div>
+                </td>
+                `;
+                
+                // Insert after the current line
+                currentTr.after(newRow);
+            });
+        });
+    </script>
+</body>
+</html>

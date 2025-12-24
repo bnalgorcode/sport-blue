@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToTo Club</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../static/css/page.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0F172A',
+                        secondary: '#221e3b',
+                        accent: '#3B82F6',
+                        'accent-light': '#ffff00',
+                        'accent-dark': '#ffff00',
+                        light: '#F8FAFC'
+                    }
+                }
+            }
+        }
+    </script>
+
+
+
+</head>
+<body class="bg-black text-white min-h-screen">
+  <div class="min-h-screen flex flex-col sport-page">
+    <!-- sport type -->
+
+    <div class="sport-type flex items-center gap-1 p-1 text-sm text-center overflow-x-auto">
+        
+        <div class="btn-gray active">
+            <span class="flex justify-center"><img src="../static/images/sports/sports-all.png" alt="" class="h-5"></span>
+            <span>All</span>
+            <span class="s-num">165</span>
+        </div>
+        <div class="btn-gray">
+            <span class="flex justify-center"><img src="../static/images/sports/football.png" alt="" class="h-5"></span>
+            <span>Football</span>
+            <span class="s-num">45</span>
+        </div>
+        <div class="btn-gray">
+            <span class="flex justify-center"><img src="../static/images/sports/tennis.png" alt="" class="h-5"></span>
+            <span>Tennis</span>
+            <span class="s-num">10</span>
+        </div>
+        <div class="btn-gray">
+            <span class="flex justify-center"><img src="../static/images/sports/basketball.png" alt="" class="h-5"></span>
+            <span>Basketball</span>
+            <span class="s-num">2</span>
+        </div>
+        <div class="btn-gray">
+            <span class="flex justify-center"><img src="../static/images/sports/volleyball.png" alt="" class="h-5"></span>
+            <span>Volleyball</span>
+            <span class="s-num">0</span>
+        </div>
+        <div class="btn-gray">
+            <span class="flex justify-center"><img src="../static/images/sports/ice.png" alt="" class="h-5"></span>
+            <span>Hockey</span>
+            <span class="s-num">11</span>
+        </div>
+        <div class="btn-gray">
+            <span class="flex justify-center"><img src="../static/images/sports/esports.png" alt="" class="h-5"></span>
+            <span>Esports</span>
+            <span class="s-num">29</span>
+        </div>
+        <div class="btn-gray">
+            <span class="flex justify-center"><img src="../static/images/sports/soccer.png" alt="" class="h-5"></span>
+            <span>Soccer</span>
+            <span class="s-num">0</span>
+        </div>
+        <div class="btn-gray">
+            <span class="flex justify-center"><img src="../static/images/sports/boxing.png" alt="" class="h-5"></span>
+            <span>Boxing</span>
+            <span class="s-num">0</span>
+        </div>
+       
+        
+    </div>
+    <main class="flex-1 flex flex-col md:flex-row overflow-hidden">
+      
+      <!--  -->
+      <div class="w-full  overflow-y-auto  md:h-[calc(100vh-3.5rem)]">
+         
+          <!-- champion1 -->
+          <div class="cube mb-1">
+            <div class="cube-title">
+                  <span class="s-left">
+                    <img src="../static/images/sports/basketball.png" alt="">
+                    <img src="../static/images/cflags/115.png" alt="">
+                    Country-1
+                    <span class="text-red-500 mx-1"> <i class="fa fa-chevron-right"></i><i class="fa fa-chevron-right"></i> </span>
+                    Champions-1
+                  </span>
+                  <span>11-10 14:00</span>
+            </div>
+            <div class="bet-list flex flex-col md:items-center justify-between">
+                <div class="flex flex-1 justify-between items-center gap-0.5 mb-1 w-full">
+                  <div class="bet-btn0">Handicap (First Half)</div>
+                  <div class="bet-pick">
+                    <span>TEAM A</span>
+                    <span><span class="text-green-200 mr-1">[H]</span>2.22</span>
+                  </div>
+                  <div class="bet-btn1 locked">
+                    <span>-6.0</span>
+                  </div>
+                  <div class="bet-pick">
+                    <span>2.76<span class="text-green-200 ml-1">[H]</span></span>
+                    <span>TEAM B</span>
+                  </div>
+                  <div class="bet-btn2 more-btn3">+8</div>
+                </div>
+                <div class="w-full special-more">
+                    <div class="flex flex-1 justify-between items-center gap-0.5 mb-1">
+                        <div class="bet-btn0">Under/Over (First Half)</div>
+                        <div class="bet-pick">
+                          <span>TEAM A</span>
+                          <span><i class="fa fa-arrow-down text-blue-500 mr-1"></i>1.86</span>
+                        </div>
+                        <div class="bet-btn1">
+                          <span>119.0</span>
+                        </div>
+                        <div class="bet-pick">
+                          <span>1.84<i class="fa fa-arrow-up text-red-500 ml-1"></i></span>
+                          <span>TEAM B</span>
+                        </div>
+                        <div class="bet-btn2"></div>
+                    </div>
+                    <div class="flex flex-1 justify-between items-center gap-0.5 mb-1">
+                       <div class="bet-btn0">Handicap (1st Quarter)</div>
+                        <div class="bet-pick">
+                          <span>TEAM A</span>
+                          <span><span class="text-green-200 mr-1">[H]</span>1.83</span>
+                        </div>
+                        <div class="bet-btn1 locked">
+                          <span>-2.5</span>
+                        </div>
+                        <div class="bet-pick">
+                          <span>1.87<span class="text-green-200 ml-1">[H]</span></span>
+                          <span>TEAM B</span>
+                        </div>
+                        <div class="bet-btn2"></div>
+                    </div>
+                    <div class="flex flex-1 justify-between items-center gap-0.5 mb-1">
+                        <div class="bet-btn0">Under/Over (1st Quarter)</div>
+                        <div class="bet-pick">
+                          <span>TEAM A</span>
+                          <span><i class="fa fa-arrow-down text-blue-500 mr-1"></i>1.86</span>
+                        </div>
+                        <div class="bet-btn1">
+                          <span>119.0</span>
+                        </div>
+                        <div class="bet-pick">
+                          <span>1.84<i class="fa fa-arrow-up text-red-500 ml-1"></i></span>
+                          <span>TEAM B</span>
+                        </div>
+                        <div class="bet-btn2"></div>
+                    </div>
+                    <div class="flex flex-1 justify-between items-center gap-0.5 mb-1">
+                       <div class="bet-btn0">Under/Over (2nd Quarter)</div>
+                        <div class="bet-pick">
+                          <span>TEAM A</span>
+                          <span><span class="text-green-200 mr-1">[H]</span>1.83</span>
+                        </div>
+                        <div class="bet-btn1 locked">
+                          <span>-2.5</span>
+                        </div>
+                        <div class="bet-pick">
+                          <span>1.87<span class="text-green-200 ml-1">[H]</span></span>
+                          <span>TEAM B</span>
+                        </div>
+                        <div class="bet-btn2"></div>
+                    </div>
+                    <div class="flex flex-1 justify-between items-center gap-0.5 mb-1">
+                        <div class="bet-btn0">Handicap (3rd Quarter)</div>
+                        <div class="bet-pick">
+                          <span>TEAM A</span>
+                          <span><i class="fa fa-arrow-down text-blue-500 mr-1"></i>1.86</span>
+                        </div>
+                        <div class="bet-btn1">
+                          <span>119.0</span>
+                        </div>
+                        <div class="bet-pick">
+                          <span>1.84<i class="fa fa-arrow-up text-red-500 ml-1"></i></span>
+                          <span>TEAM B</span>
+                        </div>
+                        <div class="bet-btn2"></div>
+                    </div>
+                    <div class="flex flex-1 justify-between items-center gap-0.5 mb-1">
+                       <div class="bet-btn0">Under/Over (3rd Quarter)</div>
+                        <div class="bet-pick">
+                          <span>TEAM A</span>
+                          <span><span class="text-green-200 mr-1">[H]</span>1.83</span>
+                        </div>
+                        <div class="bet-btn1 locked">
+                          <span>-2.5</span>
+                        </div>
+                        <div class="bet-pick">
+                          <span>1.87<span class="text-green-200 ml-1">[H]</span></span>
+                          <span>TEAM B</span>
+                        </div>
+                        <div class="bet-btn2"></div>
+                    </div>
+                    <div class="flex flex-1 justify-between items-center gap-0.5 mb-1">
+                        <div class="bet-btn0">Handicap (4th Quarter)</div>
+                        <div class="bet-pick">
+                          <span>TEAM A</span>
+                          <span><i class="fa fa-arrow-down text-blue-500 mr-1"></i>1.86</span>
+                        </div>
+                        <div class="bet-btn1">
+                          <span>119.0</span>
+                        </div>
+                        <div class="bet-pick">
+                          <span>1.84<i class="fa fa-arrow-up text-red-500 ml-1"></i></span>
+                          <span>TEAM B</span>
+                        </div>
+                        <div class="bet-btn2"></div>
+                    </div>
+                    <div class="flex flex-1 justify-between items-center gap-0.5 mb-1">
+                       <div class="bet-btn0">Under/Over (4th Quarter)</div>
+                        <div class="bet-pick">
+                          <span>TEAM A</span>
+                          <span><span class="text-green-200 mr-1">[H]</span>1.83</span>
+                        </div>
+                        <div class="bet-btn1 locked">
+                          <span>-2.5</span>
+                        </div>
+                        <div class="bet-pick">
+                          <span>1.87<span class="text-green-200 ml-1">[H]</span></span>
+                          <span>TEAM B</span>
+                        </div>
+                        <div class="bet-btn2"></div>
+                    </div>
+                    
+                </div>
+            </div>
+            <div class="bet-list flex flex-col md:items-center justify-between">
+                <div class="flex flex-1 justify-between items-center gap-0.5 mb-1 w-full">
+                  <div class="bet-btn0">Handicap (First Half)</div>
+                  <div class="bet-pick">
+                    <span>TEAM C</span>
+                    <span><span class="text-green-200 mr-1">[H]</span>1.86</span>
+                  </div>
+                  <div class="bet-btn1 locked">
+                    <span>6.0</span>
+                  </div>
+                  <div class="bet-pick">
+                    <span>1.86<span class="text-green-200 ml-1">[H]</span></span>
+                    <span>TEAM D</span>
+                  </div>
+                  <div class="bet-btn2 more-btn3">+3</div>
+                </div>
+                <div class="w-full special-more">
+                    <div class="flex flex-1 justify-between items-center gap-0.5 mb-1">
+                        <div class="bet-btn0">Under/Over (First Half)</div>
+                        <div class="bet-pick">
+                          <span>TEAM C</span>
+                          <span><i class="fa fa-arrow-down text-blue-500 mr-1"></i>1.86</span>
+                        </div>
+                        <div class="bet-btn1">
+                          <span>119.0</span>
+                        </div>
+                        <div class="bet-pick">
+                          <span>1.84<i class="fa fa-arrow-up text-red-500 ml-1"></i></span>
+                          <span>TEAM D</span>
+                        </div>
+                        <div class="bet-btn2"></div>
+                    </div>
+                    <div class="flex flex-1 justify-between items-center gap-0.5 mb-1">
+                       <div class="bet-btn0">Handicap (1st Quarter)</div>
+                        <div class="bet-pick">
+                          <span>TEAM C</span>
+                          <span><span class="text-green-200 mr-1">[H]</span>1.83</span>
+                        </div>
+                        <div class="bet-btn1 locked">
+                          <span>-2.5</span>
+                        </div>
+                        <div class="bet-pick">
+                          <span>1.87<span class="text-green-200 ml-1">[H]</span></span>
+                          <span>TEAM D</span>
+                        </div>
+                        <div class="bet-btn2"></div>
+                    </div>
+                    <div class="flex flex-1 justify-between items-center gap-0.5 mb-1">
+                        <div class="bet-btn0">Under/Over (1st Quarter)</div>
+                        <div class="bet-pick">
+                          <span>TEAM C</span>
+                          <span><i class="fa fa-arrow-down text-blue-500 mr-1"></i>1.86</span>
+                        </div>
+                        <div class="bet-btn1">
+                          <span>119.0</span>
+                        </div>
+                        <div class="bet-pick">
+                          <span>1.84<i class="fa fa-arrow-up text-red-500 ml-1"></i></span>
+                          <span>TEAM D</span>
+                        </div>
+                        <div class="bet-btn2"></div>
+                    </div>
+                </div>
+            </div>
+          </div>
+          <!-- champion2 -->
+          <div class="cube mb-1">
+            <div class="cube-title">
+                  <span class="s-left">
+                    <img src="../static/images/sports/football.png" alt="">
+                    <img src="../static/images/cflags/123.png" alt="">
+                    Country-2
+                    <span class="text-red-500 mx-1"> <i class="fa fa-chevron-right"></i><i class="fa fa-chevron-right"></i> </span>
+                    Champions-2
+                  </span>
+                  <span>11-10 14:00</span>
+            </div>
+            <div class="bet-list flex flex-col md:items-center justify-between">
+                <div class="flex flex-1 justify-between items-center gap-0.5 mb-1 w-full">
+                  <div class="bet-btn0">Handicap (First Half)</div>
+                  <div class="bet-pick">
+                    <span>TEAM A</span>
+                    <span><span class="text-green-200 mr-1">[H]</span>2.22</span>
+                  </div>
+                  <div class="bet-btn1 locked">
+                    <span>-6.0</span>
+                  </div>
+                  <div class="bet-pick">
+                    <span>2.76<span class="text-green-200 ml-1">[H]</span></span>
+                    <span>TEAM B</span>
+                  </div>
+                  <div class="bet-btn2 more-btn3">+2</div>
+                </div>
+                <div class="w-full special-more">
+                    <div class="flex flex-1 justify-between items-center gap-0.5 mb-1">
+                        <div class="bet-btn0">Under/Over (First Half)</div>
+                        <div class="bet-pick">
+                          <span>TEAM A</span>
+                          <span><i class="fa fa-arrow-down text-blue-500 mr-1"></i>1.86</span>
+                        </div>
+                        <div class="bet-btn1">
+                          <span>119.0</span>
+                        </div>
+                        <div class="bet-pick">
+                          <span>1.84<i class="fa fa-arrow-up text-red-500 ml-1"></i></span>
+                          <span>TEAM B</span>
+                        </div>
+                        <div class="bet-btn2"></div>
+                    </div>
+                    <div class="flex flex-1 justify-between items-center gap-0.5 mb-1">
+                       <div class="bet-btn0">Handicap (1st Quarter)</div>
+                        <div class="bet-pick">
+                          <span>TEAM A</span>
+                          <span><span class="text-green-200 mr-1">[H]</span>1.83</span>
+                        </div>
+                        <div class="bet-btn1 locked">
+                          <span>-2.5</span>
+                        </div>
+                        <div class="bet-pick">
+                          <span>1.87<span class="text-green-200 ml-1">[H]</span></span>
+                          <span>TEAM B</span>
+                        </div>
+                        <div class="bet-btn2"></div>
+                    </div>
+                
+                    
+                </div>
+            </div>
+            <div class="bet-list flex flex-col md:items-center justify-between">
+                <div class="flex flex-1 justify-between items-center gap-0.5 mb-1 w-full">
+                  <div class="bet-btn0">Handicap (First Half)</div>
+                  <div class="bet-pick">
+                    <span>TEAM C</span>
+                    <span><span class="text-green-200 mr-1">[H]</span>1.86</span>
+                  </div>
+                  <div class="bet-btn1 locked">
+                    <span>6.0</span>
+                  </div>
+                  <div class="bet-pick">
+                    <span>1.86<span class="text-green-200 ml-1">[H]</span></span>
+                    <span>TEAM D</span>
+                  </div>
+                  <div class="bet-btn2 more-btn3">+3</div>
+                </div>
+                <div class="w-full special-more">
+                    <div class="flex flex-1 justify-between items-center gap-0.5 mb-1">
+                        <div class="bet-btn0">Under/Over (First Half)</div>
+                        <div class="bet-pick">
+                          <span>TEAM C</span>
+                          <span><i class="fa fa-arrow-down text-blue-500 mr-1"></i>1.86</span>
+                        </div>
+                        <div class="bet-btn1">
+                          <span>119.0</span>
+                        </div>
+                        <div class="bet-pick">
+                          <span>1.84<i class="fa fa-arrow-up text-red-500 ml-1"></i></span>
+                          <span>TEAM D</span>
+                        </div>
+                        <div class="bet-btn2"></div>
+                    </div>
+                    <div class="flex flex-1 justify-between items-center gap-0.5 mb-1">
+                       <div class="bet-btn0">Handicap (1st Quarter)</div>
+                        <div class="bet-pick">
+                          <span>TEAM C</span>
+                          <span><span class="text-green-200 mr-1">[H]</span>1.83</span>
+                        </div>
+                        <div class="bet-btn1 locked">
+                          <span>-2.5</span>
+                        </div>
+                        <div class="bet-pick">
+                          <span>1.87<span class="text-green-200 ml-1">[H]</span></span>
+                          <span>TEAM D</span>
+                        </div>
+                        <div class="bet-btn2"></div>
+                    </div>
+                    <div class="flex flex-1 justify-between items-center gap-0.5 mb-1">
+                        <div class="bet-btn0">Under/Over (1st Quarter)</div>
+                        <div class="bet-pick">
+                          <span>TEAM C</span>
+                          <span><i class="fa fa-arrow-down text-blue-500 mr-1"></i>1.86</span>
+                        </div>
+                        <div class="bet-btn1">
+                          <span>119.0</span>
+                        </div>
+                        <div class="bet-pick">
+                          <span>1.84<i class="fa fa-arrow-up text-red-500 ml-1"></i></span>
+                          <span>TEAM D</span>
+                        </div>
+                        <div class="bet-btn2"></div>
+                    </div>
+                </div>
+            </div>
+          </div>
+          <!-- champion3 -->
+          <div class="cube mb-1">
+            <div class="cube-title">
+                  <span class="s-left">
+                    <img src="../static/images/sports/soccer.png" alt="">
+                    <img src="../static/images/cflags/129.png" alt="">
+                    Country-3
+                    <span class="text-red-500 mx-1"> <i class="fa fa-chevron-right"></i><i class="fa fa-chevron-right"></i> </span>
+                    Champions-3
+                  </span>
+                  <span>11-10 14:00</span>
+            </div>
+            <div class="bet-list flex flex-col md:items-center justify-between">
+                <div class="flex flex-1 justify-between items-center gap-0.5 mb-1 w-full">
+                  <div class="bet-btn0">Handicap (First Half)</div>
+                  <div class="bet-pick">
+                    <span>TEAM A</span>
+                    <span><span class="text-green-200 mr-1">[H]</span>2.22</span>
+                  </div>
+                  <div class="bet-btn1 locked">
+                    <span>-6.0</span>
+                  </div>
+                  <div class="bet-pick">
+                    <span>2.76<span class="text-green-200 ml-1">[H]</span></span>
+                    <span>TEAM B</span>
+                  </div>
+                  <div class="bet-btn2 more-btn3">+2</div>
+                </div>
+                <div class="w-full special-more">
+                    <div class="flex flex-1 justify-between items-center gap-0.5 mb-1">
+                        <div class="bet-btn0">Under/Over (First Half)</div>
+                        <div class="bet-pick">
+                          <span>TEAM A</span>
+                          <span><i class="fa fa-arrow-down text-blue-500 mr-1"></i>1.86</span>
+                        </div>
+                        <div class="bet-btn1">
+                          <span>119.0</span>
+                        </div>
+                        <div class="bet-pick">
+                          <span>1.84<i class="fa fa-arrow-up text-red-500 ml-1"></i></span>
+                          <span>TEAM B</span>
+                        </div>
+                        <div class="bet-btn2"></div>
+                    </div>
+                    <div class="flex flex-1 justify-between items-center gap-0.5 mb-1">
+                       <div class="bet-btn0">Handicap (1st Quarter)</div>
+                        <div class="bet-pick">
+                          <span>TEAM A</span>
+                          <span><span class="text-green-200 mr-1">[H]</span>1.83</span>
+                        </div>
+                        <div class="bet-btn1 locked">
+                          <span>-2.5</span>
+                        </div>
+                        <div class="bet-pick">
+                          <span>1.87<span class="text-green-200 ml-1">[H]</span></span>
+                          <span>TEAM B</span>
+                        </div>
+                        <div class="bet-btn2"></div>
+                    </div>
+                
+                    
+                </div>
+            </div>
+          </div>
+          <!-- champion4 -->
+          <div class="cube mb-1">
+            <div class="cube-title">
+                  <span class="s-left">
+                    <img src="../static/images/sports/tennis.png" alt="">
+                    <img src="../static/images/cflags/176.png" alt="">
+                    Country-4
+                    <span class="text-red-500 mx-1"> <i class="fa fa-chevron-right"></i><i class="fa fa-chevron-right"></i> </span>
+                    Champions-4
+                  </span>
+                  <span>11-10 14:00</span>
+            </div>
+            <div class="bet-list flex flex-col md:items-center justify-between">
+                <div class="flex flex-1 justify-between items-center gap-0.5 mb-1 w-full">
+                  <div class="bet-btn0">Handicap (First Half)</div>
+                  <div class="bet-pick">
+                    <span>TEAM A</span>
+                    <span><span class="text-green-200 mr-1">[H]</span>2.22</span>
+                  </div>
+                  <div class="bet-btn1 locked">
+                    <span>-6.0</span>
+                  </div>
+                  <div class="bet-pick">
+                    <span>2.76<span class="text-green-200 ml-1">[H]</span></span>
+                    <span>TEAM B</span>
+                  </div>
+                  <div class="bet-btn2 more-btn3">+2</div>
+                </div>
+                <div class="w-full special-more">
+                    <div class="flex flex-1 justify-between items-center gap-0.5 mb-1">
+                        <div class="bet-btn0">Under/Over (First Half)</div>
+                        <div class="bet-pick">
+                          <span>TEAM A</span>
+                          <span><i class="fa fa-arrow-down text-blue-500 mr-1"></i>1.86</span>
+                        </div>
+                        <div class="bet-btn1">
+                          <span>119.0</span>
+                        </div>
+                        <div class="bet-pick">
+                          <span>1.84<i class="fa fa-arrow-up text-red-500 ml-1"></i></span>
+                          <span>TEAM B</span>
+                        </div>
+                        <div class="bet-btn2"></div>
+                    </div>
+                    <div class="flex flex-1 justify-between items-center gap-0.5 mb-1">
+                       <div class="bet-btn0">Handicap (1st Quarter)</div>
+                        <div class="bet-pick">
+                          <span>TEAM A</span>
+                          <span><span class="text-green-200 mr-1">[H]</span>1.83</span>
+                        </div>
+                        <div class="bet-btn1 locked">
+                          <span>-2.5</span>
+                        </div>
+                        <div class="bet-pick">
+                          <span>1.87<span class="text-green-200 ml-1">[H]</span></span>
+                          <span>TEAM B</span>
+                        </div>
+                        <div class="bet-btn2"></div>
+                    </div>
+                
+                    
+                </div>
+            </div>
+          </div>
+          <!-- champion5 -->
+          <div class="cube mb-1">
+            <div class="cube-title">
+                  <span class="s-left">
+                    <img src="../static/images/sports/ice.png" alt="">
+                    <img src="../static/images/cflags/212.png" alt="">
+                    Country-5
+                    <span class="text-red-500 mx-1"> <i class="fa fa-chevron-right"></i><i class="fa fa-chevron-right"></i> </span>
+                    Champions-5
+                  </span>
+                  <span>11-10 14:00</span>
+            </div>
+            <div class="bet-list flex flex-col md:items-center justify-between">
+                <div class="flex flex-1 justify-between items-center gap-0.5 mb-1 w-full">
+                  <div class="bet-btn0">Handicap (First Half)</div>
+                  <div class="bet-pick">
+                    <span>TEAM A</span>
+                    <span><span class="text-green-200 mr-1">[H]</span>2.22</span>
+                  </div>
+                  <div class="bet-btn1 locked">
+                    <span>-6.0</span>
+                  </div>
+                  <div class="bet-pick">
+                    <span>2.76<span class="text-green-200 ml-1">[H]</span></span>
+                    <span>TEAM B</span>
+                  </div>
+                  <div class="bet-btn2 more-btn3">+2</div>
+                </div>
+                <div class="w-full special-more">
+                    <div class="flex flex-1 justify-between items-center gap-0.5 mb-1">
+                        <div class="bet-btn0">Under/Over (First Half)</div>
+                        <div class="bet-pick">
+                          <span>TEAM A</span>
+                          <span><i class="fa fa-arrow-down text-blue-500 mr-1"></i>1.86</span>
+                        </div>
+                        <div class="bet-btn1">
+                          <span>119.0</span>
+                        </div>
+                        <div class="bet-pick">
+                          <span>1.84<i class="fa fa-arrow-up text-red-500 ml-1"></i></span>
+                          <span>TEAM B</span>
+                        </div>
+                        <div class="bet-btn2"></div>
+                    </div>
+                    <div class="flex flex-1 justify-between items-center gap-0.5 mb-1">
+                       <div class="bet-btn0">Handicap (1st Quarter)</div>
+                        <div class="bet-pick">
+                          <span>TEAM A</span>
+                          <span><span class="text-green-200 mr-1">[H]</span>1.83</span>
+                        </div>
+                        <div class="bet-btn1 locked">
+                          <span>-2.5</span>
+                        </div>
+                        <div class="bet-pick">
+                          <span>1.87<span class="text-green-200 ml-1">[H]</span></span>
+                          <span>TEAM B</span>
+                        </div>
+                        <div class="bet-btn2"></div>
+                    </div>
+                
+                    
+                </div>
+            </div>
+          </div>
+           <!-- page -->
+          <div class="pagination pb-3">
+              <button class="pagination-btn disabled">
+                  <i class="fa fa-angle-left"></i>
+              </button>
+              <button class="pagination-btn active">1</button>
+              <button class="pagination-btn">2</button>
+              <button class="pagination-btn">3</button>
+              <button class="pagination-btn">
+                  <i class="fa fa-angle-right"></i>
+              </button>
+          </div>
+        
+      </div>
+      
+    </main>
+    
+
+  </div>
+  
+</div>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      //  more-btn3 click
+      document.querySelectorAll('.more-btn3').forEach(btn => {
+        // store original label so we can restore
+        if (!btn.dataset.orig) btn.dataset.orig = btn.textContent.trim();
+        btn.addEventListener('click', (e) => {
+          const btnEl = e.currentTarget;
+          const betList = btnEl.closest('.bet-list');
+          if (!betList) return;
+          const special = betList.querySelector('.special-more');
+          if (!special) return;
+
+          const isOpen = special.classList.contains('open');
+
+          if (isOpen) {
+            // close
+            special.classList.remove('open');
+            special.style.display = 'none';
+            btnEl.classList.remove('active');
+            // Recovery
+            const orig = btnEl.dataset.orig || btnEl.textContent.trim();
+            btnEl.textContent = orig;
+          } else {
+            // open
+            special.classList.add('open');
+            special.style.display = 'block';
+            btnEl.classList.add('active');
+            // +>>>-
+            const orig = btnEl.dataset.orig || btnEl.textContent.trim();
+            // first replace
+            const numMatch = orig.match(/[-+]?\d+/);
+            if (numMatch) {
+              const num = numMatch[0].replace(/^[-+]/, '');
+              const neg = '-' + num;
+              btnEl.textContent = orig.replace(numMatch[0], neg);
+            } else {
+              // fallback:  -
+              btnEl.textContent = '-' + orig.replace(/^[-+]/, '');
+            }
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

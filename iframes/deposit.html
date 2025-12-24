@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToTo Club</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../static/css/page.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0F172A',
+                        secondary: '#221e3b',
+                        accent: '#3B82F6',
+                        'accent-light': '#ffff00',
+                        'accent-dark': '#ffff00',
+                        light: '#F8FAFC'
+                    }
+                }
+            }
+        }
+    </script>
+
+</head>
+<body class="bg-black px-1 md:px-0">
+   <div class="bg-card-1 text-white" >
+        <h4 class="text-lg font-semibold p-3">Deposit</h4>
+        <div class="bg-black/60 p-4">
+            <p>* You must deposit under the name you entered when signing up for processing<br>
+            * Deposits maybe delayed during bank inspection times.</p>
+            * &nbsp;<button class="btn-hollow px-1.5 py-0.5">&nbsp; Account Inquiry &nbsp;</button>
+            <p>
+                You can check the account information below or through the customer center.
+            </p>
+        </div>
+        <div class="bg-black/60 p-1 lg:p-4 mt-4  text-white font-bold">
+            <div class="p-3 border-b border-gray-600/50">
+                <label class="inline-block min-w-[150px]">Balance:</label>
+                <span class="text-red-500">$20,000</span>
+            </div>
+            <div class="p-3 border-b border-gray-600/50">
+                <label class="inline-block min-w-[150px] mb-2">Desposit Amount:</label>
+                <input type="text"  class="px-4 py-2 bg-black border-type-1 rounded-md " placeholder="0">
+                <div>
+                    <div class="amount-buttons">
+                        <button class="amount-btn">1,000</button>
+                        <button class="amount-btn">5,000</button>
+                        <button class="amount-btn">10,000</button>
+                        <button class="amount-btn">50,000</button>
+                        <button class="amount-btn">100,000</button>
+                        <button class="amount-btn">500,000</button>
+                        <button class="amount-btn">Reset</button>
+                    </div>
+                </div>
+            </div>
+            <div class="p-3 border-b border-gray-600/50">
+                <label class="inline-block min-w-[150px] mb-2">Recharge Bonus:</label>
+                <select class="max-width-full px-4 py-2 bg-black border-type-1 rounded-md ">
+                    <option>Domestic/European/Minigame 10% test</option>
+                    <option selected>European/Minigame 5% test</option>
+                    <option>Unpaid</option>
+                </select>
+            </div>
+            
+        </div>
+        <div class="mx-auto px-4 flex items-center justify-center gap-1 mt-4">
+                <button type="submit" class="btn-hollow">Apply Deposit</button>
+        </div>
+        <div class="overflow-x-auto mb-4">
+            <table class="page-table min-w-full bg-black/40">
+                <thead>
+                    <tr>
+                        <th>Number</th>
+                        <th>Desposit Amount</th>
+                        <th>Date</th>
+                        <th>Situation</th>
+                        <th class="desktop">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>10000</td>
+                        <td>2025-8-3 21:42:40</td>
+                        <td class="text-green-400">Approved</td>
+                        <td>
+                            <button class="delete-btn">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>10000</td>
+                        <td>2025-8-3 21:42:40</td>
+                        <td class="text-green-400">Approved</td>
+                        <td>
+                            <button class="delete-btn">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>10000</td>
+                        <td>2025-8-3 21:42:40</td>
+                        <td class="text-green-400">Approved</td>
+                        <td>
+                            <button class="delete-btn">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>10000</td>
+                        <td>2025-8-3 21:42:40</td>
+                        <td class="text-green-400">Approved</td>
+                        <td>
+                            <button class="delete-btn">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>10000</td>
+                        <td>2025-8-3 21:42:40</td>
+                        <td class="text-green-400">Approved</td>
+                        <td>
+                            <button class="delete-btn">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="pagination pb-3">
+            <button class="pagination-btn disabled">
+                <i class="fa fa-angle-left"></i>
+            </button>
+            <button class="pagination-btn active">1</button>
+            <button class="pagination-btn">2</button>
+            <button class="pagination-btn">3</button>
+            <button class="pagination-btn">
+                <i class="fa fa-angle-right"></i>
+            </button>
+        </div>
+        
+    </div>
+</body>
+</html>
